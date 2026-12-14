@@ -1,0 +1,1440 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lösungen: EPK zeichnen mit draw.io</title>
+<meta name="claude:search" content="Interaktive Lösungsseite zum Arbeitsblatt „EPK zeichnen mit draw.io“ für Wirtschaftsinformatik in der 10. Klasse. Schülerinnen und Schüler prüfen ihre Tabelle, decken die Musterlösung der ereignisgesteuerten Prozesskette Schritt für Schritt auf, suchen Fehler in einer EPK per Klick und vergleichen eigene Antworten mit Musterlösungen. Weiße Seite mit farbigen Linien wie ein Netzplan.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1116);--ink:light-dark(#111418,#e9edf2);--mute:light-dark(#5b6470,#9aa4b1);--line:light-dark(#e3e6ea,#262c35);--panel:light-dark(#f5f6f8,#161b22);--red:#e6261f;--blue:#0a5cff;--amber:#ffb400;--green:#00a05a;--ok:light-dark(#00804a,#3fd18c);--bad:light-dark(#c4201a,#ff6b63)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:800;line-height:1.08;margin:0 0 .4em}h2{font-size:clamp(26px,4vw,36px)}h3{font-size:19px;margin-top:1.2em}
+p{max-width:68ch}.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+button,select,input,textarea{font:inherit;font-size:16px;color:inherit}
+button{min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--ink);background:transparent;font-weight:600;cursor:pointer}
+button.solid{background:var(--ink);color:var(--bg)}button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.paper{background:#fff;border-radius:14px;padding:12px;border:1px solid var(--line)}.paper svg{display:block;width:100%;height:auto;margin:0 auto}#p4a svg,#p4b svg{max-width:400px}#p5 svg{max-width:480px}
+svg.epk text{font-family:Figtree,system-ui,sans-serif}
+.scroll{overflow-x:auto}html{scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{border-bottom:6px solid var(--blue);position:relative}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:32px;align-items:center;padding:36px 0 32px}
+.hero h1{font-size:clamp(34px,5.4vw,52px)}.kicker{color:var(--mute);font-weight:600;margin-bottom:10px}
+.stops{display:flex;flex-wrap:wrap;gap:8px 18px;margin:22px 0 0;padding:0;list-style:none}
+.stops a{display:flex;align-items:center;gap:8px;color:inherit;text-decoration:none;font-weight:600;min-height:44px}
+.stops i{width:16px;height:16px;border-radius:50%;border:4px solid var(--c);background:var(--bg);flex:none}
+.legend{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.legend div{display:flex;align-items:center;gap:12px;padding:14px;border-radius:12px;background:var(--panel)}
+.legend svg{width:64px;height:38px;flex:none}
+.legend b{display:block}.legend span{color:var(--mute);font-size:14px}
+.prog{height:8px;background:var(--line);border-radius:8px;margin-top:20px;overflow:hidden}.prog div{height:100%;width:0;background:var(--green);transition:width .4s}
+@media(max-width:820px){.hero{grid-template-columns:1fr}}
+</style>
+<header class="top"><div class="wrap hero">
+  <div>
+    <div class="kicker">Wirtschaftsinformatik 10 · VeloTec GmbH · Lösungen zum Arbeitsblatt</div>
+    <h1>EPK zeichnen: Vergleiche deine Prozesskette mit der Lösung</h1>
+    <p>Bearbeite erst das Arbeitsblatt. Dann prüfst du hier Aufgabe für Aufgabe: Tabelle kontrollieren, die EPK Schritt für Schritt aufbauen, Fehler suchen und deine Antworten mit der Musterlösung vergleichen.</p>
+    <ul class="stops">
+      <li><a href="#a1" style="--c:var(--red)"><i></i>Aufgabe 1</a></li>
+      <li><a href="#a2" style="--c:var(--blue)"><i></i>Aufgabe 2</a></li>
+      <li><a href="#a3" style="--c:var(--amber)"><i></i>Aufgabe 3</a></li>
+      <li><a href="#a4" style="--c:var(--green)"><i></i>Aufgabe 4</a></li>
+      <li><a href="#a5" style="--c:var(--red)"><i></i>Aufgabe 5</a></li>
+    </ul>
+    <div class="prog" aria-label="Fortschritt"><div id="prog"></div></div>
+    <p id="progtxt" style="color:var(--mute);font-size:14px;margin:6px 0 0">0 von 5 Aufgaben geprüft</p>
+  </div>
+  <div class="legend" aria-label="EPK-Symbole">
+    <div><svg viewBox="0 0 64 38"><polygon points="12,2 52,2 62,19 52,36 12,36 2,19" fill="#F6D6E6" stroke="#A3426F" stroke-width="2"/></svg><p style="margin:0"><b>Ereignis</b><span>Zustand, passiv: „Rad ist vorrätig“</span></p></div>
+    <div><svg viewBox="0 0 64 38"><rect x="2" y="4" width="60" height="30" rx="8" fill="#D9EED6" stroke="#3D7A35" stroke-width="2"/></svg><p style="margin:0"><b>Funktion</b><span>Tätigkeit, aktiv: „Lager­bestand prüfen“</span></p></div>
+    <div><svg viewBox="0 0 64 38"><circle cx="32" cy="19" r="16" fill="#fff" stroke="#0F2130" stroke-width="2"/><text x="32" y="23" font-size="11" text-anchor="middle" font-family="Figtree" fill="#0F2130">XOR</text></svg><p style="margin:0"><b>Konnektor</b><span>XOR genau ein Weg, UND alle Wege, ODER mind. einer</span></p></div>
+    <div><svg viewBox="0 0 64 38"><ellipse cx="32" cy="19" rx="29" ry="15" fill="#FFF1C2" stroke="#B08A1B" stroke-width="2"/></svg><p style="margin:0"><b>Organisations­einheit</b><span>Wer macht es? Abteilung aus dem Organigramm</span></p></div>
+  </div>
+</div></header>
+
+<style>
+section{padding:44px 0;border-bottom:1px solid var(--line)}
+.tag{display:inline-flex;align-items:center;gap:8px;font-weight:700;color:var(--c);margin-bottom:8px}.tag::before{content:"";width:14px;height:14px;border-radius:50%;border:4px solid var(--c)}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:14px;color:var(--mute)}
+select{min-height:44px;padding:0 10px;border-radius:10px;border:2px solid var(--line);background:var(--bg)}
+.row-ok select{border-color:var(--ok)}.row-bad select{border-color:var(--bad)}
+.hid{color:var(--mute)}.fb{font-weight:600;margin-top:12px;min-height:1.5em}.fb.ok{color:var(--ok)}.fb.bad{color:var(--bad)}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute);font-size:13px}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+
+<section id="a1"><div class="wrap">
+  <div class="tag" style="--c:var(--red)">Aufgabe 1 · Bausteine herausarbeiten</div>
+  <h2>Wer erledigt welchen Schritt?</h2>
+  <p>Ordne jeder Funktion die zuständige Abteilung zu und prüfe. Danach kannst du die passenden Ereignisse aufdecken und mit deiner Tabelle vergleichen.</p>
+  <table class="stack" id="t1"><thead><tr><th>Funktion</th><th>Abteilung</th><th>Ereignis danach</th></tr></thead><tbody></tbody></table>
+  <div class="btns"><button class="solid" id="b1check">Abteilungen prüfen</button><button id="b1show">Ereignisse aufdecken</button></div>
+  <div class="fb" id="f1" aria-live="polite"></div>
+</div></section>
+
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:32px;align-items:start}
+.steps{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:8px}
+.steps li{padding:10px 14px;border-radius:10px;background:var(--panel);border-left:5px solid var(--line)}
+.steps li.on{border-left-color:var(--blue)}
+.steps li small{display:block;color:var(--mute)}
+svg.epk g.node,svg.epk g.edge{transition:opacity .35s}svg.epk .off{opacity:.07}
+svg.epk g.cur polygon,svg.epk g.cur path,svg.epk g.cur ellipse{stroke:#0a5cff;stroke-width:4}
+.toggle{display:flex;align-items:center;gap:10px;margin-top:14px;min-height:44px;font-weight:600}.toggle input{width:22px;height:22px}
+.grid16{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px;margin-top:12px}
+.howto{background:var(--panel);border-radius:12px;padding:14px 18px;margin-top:6px}.howto ol{margin:8px 0 0;padding-left:22px}.howto li{margin:6px 0}
+.bst{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:6px}.bst li{background:var(--panel);border-radius:8px;padding:7px 10px}.bst b{display:inline-block;width:1.6em}
+#pg svg{max-width:330px}
+.grid16 label{display:flex;align-items:center;gap:6px;font-weight:600}.grid16 select{width:100%}
+details{margin-top:28px;border:2px solid var(--line);border-radius:14px;padding:4px 18px}summary{min-height:48px;display:flex;align-items:center;font-weight:700;cursor:pointer}
+@media(max-width:900px){.two{grid-template-columns:1fr}}
+</style>
+<section id="a2"><div class="wrap">
+  <div class="tag" style="--c:var(--blue)">Aufgabe 2 · EPK zeichnen</div>
+  <div class="two">
+    <div>
+      <h2>Baue die Lösung Schritt für Schritt auf</h2>
+      <p>Lege deine eigene EPK aus draw.io daneben. Klicke auf „Nächster Schritt“ und vergleiche jeden neuen Baustein mit deinem Diagramm.</p>
+      <div class="btns"><button class="solid" id="b2next">Nächster Schritt</button><button id="b2all">Alles zeigen</button><button id="b2reset">Von vorn</button></div>
+      <label class="toggle"><input type="checkbox" id="b2org"> Organisationseinheiten zeigen (⭐⭐⭐)</label>
+      <ol class="steps" id="steps"></ol>
+    </div>
+    <div class="paper" id="p2"><svg id="svg-loesung_org" class="epk" role="img"  viewBox="0.00 0.00 494.00 957.79" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 953.79)">
+<title>G</title>
+<polygon fill="white" stroke="transparent" points="-4,4 -4,-953.79 490,-953.79 490,4 -4,4"/>
+
+<g id="node1" class="node">
+<title>e1</title>
+<polygon fill="#f6d6e6" stroke="#a3426f" points="303.64,-923.66 254.66,-949.92 156.7,-949.92 107.72,-923.66 156.7,-897.41 254.66,-897.41 303.64,-923.66"/>
+<text text-anchor="middle" x="205.68" y="-926.86" font-family="DejaVu Sans" font-size="11.00">Kundenbestellung</text>
+<text text-anchor="middle" x="205.68" y="-914.86" font-family="DejaVu Sans" font-size="11.00">ist eingegangen</text>
+</g>
+
+<g id="node2" class="node">
+<title>f1</title>
+<path fill="#d9eed6" stroke="#3d7a35" d="M242.68,-877.53C242.68,-877.53 168.68,-877.53 168.68,-877.53 162.68,-877.53 156.68,-871.53 156.68,-865.53 156.68,-865.53 156.68,-853.53 156.68,-853.53 156.68,-847.53 162.68,-841.53 168.68,-841.53 168.68,-841.53 242.68,-841.53 242.68,-841.53 248.68,-841.53 254.68,-847.53 254.68,-853.53 254.68,-853.53 254.68,-865.53 254.68,-865.53 254.68,-871.53 248.68,-877.53 242.68,-877.53"/>
+<text text-anchor="middle" x="205.68" y="-862.73" font-family="DejaVu Sans" font-size="11.00">Lagerbestand</text>
+<text text-anchor="middle" x="205.68" y="-850.73" font-family="DejaVu Sans" font-size="11.00">prüfen</text>
+</g>
+
+<g id="edge1" class="edge">
+<title>e1&#45;&gt;f1</title>
+<path fill="none" stroke="#0f2130" d="M205.68,-897.39C205.68,-893.28 205.68,-889.02 205.68,-884.93"/>
+<polygon fill="#0f2130" stroke="#0f2130" points="208.13,-884.8 205.68,-877.8 203.23,-884.8 208.13,-884.8"/>
+</g>
+
+<g id="node3" class="node">
+<title>x1</title>
+<ellipse fill="#ffffff" stroke="#0f2130" cx="205.68" cy="-801.53" rx="20" ry="20"/>
+<text text-anchor="middle" x="205.68" y="-799.03" font-family="DejaVu Sans" font-size="10.00">XOR</text>
+</g>
+
+<g id="edge2" class="edge">
+<title>f1&#45;&gt;x1</title>
+<path fill="none" stroke="#0f2130" d="M205.68,-841.43C205.68,-837.47 205.68,-833.17 205.68,-828.92"/>
+<polygon fill="#0f2130" stroke="#0f2130" points="208.13,-828.89 205.68,-821.89 203.23,-828.89 208.13,-828.89"/>
+</g>
+
+<g id="node21" class="node">
+<title>o_f1</title>
+<ellipse fill="#fff1c2" stroke="#b08a1b" cx="311.68" cy="-859.53" rx="32.25" ry="18"/>
+<text text-anchor="middle" x="311.68" y="-857.03" font-family="DejaVu Sans" font-size="10.00">Vertrieb</text>
+</g>
+
+<g id="edge22" class="edge">
+<title>f1&#45;&gt;o_f1</title>
+<path fill="none" stroke="#b08a1b" d="M254.95,-859.53C262.93,-859.53 270.9,-859.53 278.88,-859.53"/>
+</g>
+
+<g id="node4" class="node">
+<title>e2</title>
+<polygon fill="#f6d6e6" stroke="#a3426f" points="182.45,-735.41 155.57,-761.66 101.79,-761.66 74.9,-735.41 101.79,-709.15 155.57,-709.15 182.45,-735.41"/>
+<text text-anchor="middle" x="128.68" y="-738.61" font-family="DejaVu Sans" font-size="11.00">Rad ist</text>
+<text text-anchor="middle" x="128.68" y="-726.61" font-family="DejaVu Sans" font-size="11.00">vorrätig</text>
+</g>
+
+<g id="edge3" class="edge">
+<title>x1&#45;&gt;e2</title>
+<path fill="none" stroke="#0f2130" d="M190.46,-787.87C182.55,-781.27 172.53,-772.93 162.88,-764.89"/>
+<polygon fill="#0f2130" stroke="#0f2130" points="164.21,-762.81 157.26,-760.21 161.07,-766.57 164.21,-762.81"/>
+</g>
+
+<g id="node7" class="node">
+<title>e4</title>
+<polygon fill="#f6d6e6" stroke="#a3426f" points="374.91,-735.41 337.29,-761.66 262.06,-761.66 224.44,-735.41 262.06,-709.15 337.29,-709.15 374.91,-735.41"/>
+<text text-anchor="middle" x="299.68" y="-738.61" font-family="DejaVu Sans" font-size="11.00">Rad ist nicht</text>
+<text text-anchor="middle" x="299.68" y="-726.61" font-family="DejaVu Sans" font-size="11.00">vorrätig</text>
+</g>
+
+<g id="edge4" class="edge">
+<title>x1&#45;&gt;e4</title>
+<path fill="none" stroke="#0f2130" d="M222.05,-789.36C231.72,-782.77 244.46,-774.07 256.82,-765.65"/>
+<polygon fill="#0f2130" stroke="#0f2130" points="258.44,-767.51 262.84,-761.54 255.67,-763.46 258.44,-767.51"/>
+</g>
+
+<g id="node5" class="node">
+<title>f2</title>
+<path fill="#d9eed6" stroke="#3d7a35" d="M140.68,-689.28C140.68,-689.28 48.68,-689.28 48.68,-689.28 42.68,-689.28 36.68,-683.28 36.68,-677.28 36.68,-677.28 36.68,-665.28 36.68,-665.28 36.68,-659.28 42.68,-653.28 48.68,-653.28 48.68,-653.28 140.68,-653.28 140.68,-653.28 146.68,-653.28 152.68,-659.28 152.68,-665.28 152.68,-665.28 152.68,-677.28 152.68,-677.28 152.68,-683.28 146.68,-689.28 140.68,-689.28"/>
+<text text-anchor="middle" x="94.68" y="-674.48" font-family="DejaVu Sans" font-size="11.00">Rad</text>
+<text text-anchor="middle" x="94.68" y="-662.48" font-family="DejaVu Sans" font-size="11.00">kommissionieren</text>
+</g>
+
+<g id="edge5" class="edge">
+<title>e2&#45;&gt;f2</title>
+<path fill="none" stroke="#0f2130" d="M114.85,-709.14C112.43,-704.71 109.92,-700.13 107.52,-695.75"/>
+<polygon fill="#0f2130" stroke="#0f2130" points="109.63,-694.51 104.12,-689.54 105.34,-696.86 109.63,-694.51"/>
+</g>
+
+<g id="node6" class="node">
+<title>e3</title>
+<polygon fill="#f6d6e6" stroke="#a3426f" points="227.91,-534.9 184.29,-561.15 97.06,-561.15 53.45,-534.9 97.06,-508.64 184.29,-508.64 227.91,-534.9"/>
+<text text-anchor="middle" x="140.68" y="-538.1" font-family="DejaVu Sans" font-size="11.00">Rad ist</text>
+<text text-anchor="middle" x="140.68" y="-526.1" font-family="DejaVu Sans" font-size="11.00">kommissioniert</text>
+</g>
+
+<g id="edge6" class="edge">
+<title>f2&#45;&gt;e3</title>
+<path fill="none" stroke="#0f2130" d="M100.5,-653.26C107.78,-631.99 120.39,-595.15 129.55,-568.41"/>
+<polygon fill="#0f2130" stroke="#0f2130" points="131.96,-568.91 131.91,-561.5 127.33,-567.33 131.96,-568.91"/>
+</g>
+
+<g id="node22" class="node">
+<title>o_f2</title>
+<ellipse fill="#fff1c2" stroke="#b08a1b" cx="204.68" cy="-671.28" rx="27" ry="18"/>
+<text text-anchor="middle" x="204.68" y="-668.78" font-family="DejaVu Sans" font-size="10.00">Lager</text>
+</g>
+
+<g id="edge23" class="edge">
+<title>f2&#45;&gt;o_f2</title>
+<path fill="none" stroke="#b08a1b" d="M152.68,-671.28C160.94,-671.28 169.2,-671.28 177.46,-671.28"/>
+</g>
+
+<g id="node12" class="node">
+<title>x2</title>
+<ellipse fill="#ffffff" stroke="#0f2130" cx="219.68" cy="-396.51" rx="20" ry="20"/>
+<text text-anchor="middle" x="219.68" y="-394.01" font-family="DejaVu Sans" font-size="10.00">XOR</text>
+</g>
+
+<g id="edge11" class="edge">
+<title>e3&#45;&gt;x2</title>
+<path fill="none" stroke="#0f2130" d="M155.35,-508.56C170.01,-483.25 192.36,-444.68 206.48,-420.3"/>
+<polygon fill="#0f2130" stroke="#0f2130" points="208.67,-421.41 210.05,-414.12 204.43,-418.95 208.67,-421.41"/>
+</g>
+
+<g id="node8" class="node">
+<title>f3</title>
+<path fill="#d9eed6" stroke="#3d7a35" d="M364.68,-689.28C364.68,-689.28 268.68,-689.28 268.68,-689.28 262.68,-689.28 256.68,-683.28 256.68,-677.28 256.68,-677.28 256.68,-665.28 256.68,-665.28 256.68,-659.28 262.68,-653.28 268.68,-653.28 268.68,-653.28 364.68,-653.28 364.68,-653.28 370.68,-653.28 376.68,-659.28 376.68,-665.28 376.68,-665.28 376.68,-677.28 376.68,-677.28 376.68,-683.28 370.68,-689.28 364.68,-689.28"/>
+<text text-anchor="middle" x="316.68" y="-674.48" font-family="DejaVu Sans" font-size="11.00">Fertigungsauftrag</text>
+<text text-anchor="middle" x="316.68" y="-662.48" font-family="DejaVu Sans" font-size="11.00">erteilen</text>
+</g>
+
+<g id="edge7" class="edge">
+<title>e4&#45;&gt;f3</title>
+<path fill="none" stroke="#0f2130" d="M306.59,-709.14C307.75,-704.92 308.94,-700.55 310.09,-696.37"/>
+<polygon fill="#0f2130" stroke="#0f2130" points="312.47,-696.94 311.95,-689.54 307.74,-695.65 312.47,-696.94"/>
+</g>
+
+<g id="node9" class="node">
+<title>e5</title>
+<polygon fill="#f6d6e6" stroke="#a3426f" points="410.64,-607.15 361.66,-633.41 263.7,-633.41 214.72,-607.15 263.7,-580.89 361.66,-580.89 410.64,-607.15"/>
+<text text-anchor="middle" x="312.68" y="-610.35" font-family="DejaVu Sans" font-size="11.00">Fertigungsauftrag</text>
+<text text-anchor="middle" x="312.68" y="-598.35" font-family="DejaVu Sans" font-size="11.00">liegt vor</text>
+</g>
+
+<g id="edge8" class="edge">
+<title>f3&#45;&gt;e5</title>
+<path fill="none" stroke="#0f2130" d="M315.56,-652.97C315.31,-649.11 315.04,-644.89 314.77,-640.63"/>
+<polygon fill="#0f2130" stroke="#0f2130" points="317.2,-640.32 314.31,-633.49 312.31,-640.64 317.2,-640.32"/>
+</g>
+
+<g id="node23" class="node">
+<title>o_f3</title>
+<ellipse fill="#fff1c2" stroke="#b08a1b" cx="433.68" cy="-671.28" rx="32.25" ry="18"/>
+<text text-anchor="middle" x="433.68" y="-668.78" font-family="DejaVu Sans" font-size="10.00">Vertrieb</text>
+</g>
+
+<g id="edge24" class="edge">
+<title>f3&#45;&gt;o_f3</title>
+<path fill="none" stroke="#b08a1b" d="M377,-671.28C384.97,-671.28 392.94,-671.28 400.91,-671.28"/>
+</g>
+
+<g id="node10" class="node">
+<title>s1</title>
+<path fill="#d9eed6" stroke="#3d7a35" stroke-width="3" d="M344.18,-552.9C344.18,-552.9 273.18,-552.9 273.18,-552.9 267.18,-552.9 261.18,-546.9 261.18,-540.9 261.18,-540.9 261.18,-528.9 261.18,-528.9 261.18,-522.9 267.18,-516.9 273.18,-516.9 273.18,-516.9 344.18,-516.9 344.18,-516.9 350.18,-516.9 356.18,-522.9 356.18,-528.9 356.18,-528.9 356.18,-540.9 356.18,-540.9 356.18,-546.9 350.18,-552.9 344.18,-552.9"/>
+<text text-anchor="middle" x="308.68" y="-538.1" font-family="DejaVu Sans" font-size="11.00">Rad fertigen</text>
+<text text-anchor="middle" x="308.68" y="-526.1" font-family="DejaVu Sans" font-size="11.00">(Subprozess)</text>
+</g>
+
+<g id="edge9" class="edge">
+<title>e5&#45;&gt;s1</title>
+<path fill="none" stroke="#0f2130" d="M311.23,-580.79C310.86,-574.23 310.46,-567.19 310.09,-560.66"/>
+<polygon fill="#0f2130" stroke="#0f2130" points="312.51,-560.16 309.67,-553.31 307.62,-560.43 312.51,-560.16"/>
+</g>
+
+<g id="node11" class="node">
+<title>e6</title>
+<polygon fill="#f6d6e6" stroke="#a3426f" points="344.99,-462.64 316.33,-488.9 259.02,-488.9 230.37,-462.64 259.02,-436.38 316.33,-436.38 344.99,-462.64"/>
+<text text-anchor="middle" x="287.68" y="-465.84" font-family="DejaVu Sans" font-size="11.00">Rad ist</text>
+<text text-anchor="middle" x="287.68" y="-453.84" font-family="DejaVu Sans" font-size="11.00">gefertigt</text>
+</g>
+
+<g id="edge10" class="edge">
+<title>s1&#45;&gt;e6</title>
+<path fill="none" stroke="#0f2130" d="M303.59,-516.89C301.72,-510.61 299.52,-503.28 297.38,-496.09"/>
+<polygon fill="#0f2130" stroke="#0f2130" points="299.61,-495.01 295.26,-489 294.91,-496.41 299.61,-495.01"/>
+</g>
+
+<g id="node24" class="node">
+<title>o_s1</title>
+<ellipse fill="#fff1c2" stroke="#b08a1b" cx="421.68" cy="-534.9" rx="40.74" ry="18"/>
+<text text-anchor="middle" x="421.68" y="-532.4" font-family="DejaVu Sans" font-size="10.00">Produktion</text>
+</g>
+
+<g id="edge25" class="edge">
+<title>s1&#45;&gt;o_s1</title>
+<path fill="none" stroke="#b08a1b" d="M356.35,-534.9C364.51,-534.9 372.68,-534.9 380.85,-534.9"/>
+</g>
+
+<g id="edge12" class="edge">
+<title>e6&#45;&gt;x2</title>
+<path fill="none" stroke="#0f2130" d="M260.8,-436.29C253.61,-429.51 245.97,-422.31 239.25,-415.97"/>
+<polygon fill="#0f2130" stroke="#0f2130" points="240.63,-413.91 233.86,-410.89 237.27,-417.47 240.63,-413.91"/>
+</g>
+
+<g id="node13" class="node">
+<title>a1</title>
+<ellipse fill="#ffffff" stroke="#0f2130" cx="219.68" cy="-336.51" rx="20" ry="20"/>
+<text text-anchor="middle" x="219.68" y="-334.01" font-family="DejaVu Sans" font-size="10.00">UND</text>
+</g>
+
+<g id="edge13" class="edge">
+<title>x2&#45;&gt;a1</title>
+<path fill="none" stroke="#0f2130" d="M219.68,-376.2C219.68,-372.15 219.68,-367.81 219.68,-363.55"/>
+<polygon fill="#0f2130" stroke="#0f2130" points="222.13,-363.54 219.68,-356.54 217.23,-363.54 222.13,-363.54"/>
+</g>
+
+<g id="node14" class="node">
+<title>f4</title>
+<path fill="#d9eed6" stroke="#3d7a35" d="M165.68,-296.51C165.68,-296.51 49.68,-296.51 49.68,-296.51 43.68,-296.51 37.68,-290.51 37.68,-284.51 37.68,-284.51 37.68,-272.51 37.68,-272.51 37.68,-266.51 43.68,-260.51 49.68,-260.51 49.68,-260.51 165.68,-260.51 165.68,-260.51 171.68,-260.51 177.68,-266.51 177.68,-272.51 177.68,-272.51 177.68,-284.51 177.68,-284.51 177.68,-290.51 171.68,-296.51 165.68,-296.51"/>
+<text text-anchor="middle" x="107.68" y="-281.71" font-family="DejaVu Sans" font-size="11.00">Rad verpacken und</text>
+<text text-anchor="middle" x="107.68" y="-269.71" font-family="DejaVu Sans" font-size="11.00">Lieferschein erstellen</text>
+</g>
+
+<g id="edge14" class="edge">
+<title>a1&#45;&gt;f4</title>
+<path fill="none" stroke="#0f2130" d="M202.18,-326.76C187.82,-319.58 166.92,-309.13 148.43,-299.89"/>
+<polygon fill="#0f2130" stroke="#0f2130" points="149.09,-297.48 141.74,-296.54 146.9,-301.86 149.09,-297.48"/>
+</g>
+
+<g id="node16" class="node">
+<title>f5</title>
+<path fill="#d9eed6" stroke="#3d7a35" d="M358.18,-296.51C358.18,-296.51 305.18,-296.51 305.18,-296.51 299.18,-296.51 293.18,-290.51 293.18,-284.51 293.18,-284.51 293.18,-272.51 293.18,-272.51 293.18,-266.51 299.18,-260.51 305.18,-260.51 305.18,-260.51 358.18,-260.51 358.18,-260.51 364.18,-260.51 370.18,-266.51 370.18,-272.51 370.18,-272.51 370.18,-284.51 370.18,-284.51 370.18,-290.51 364.18,-296.51 358.18,-296.51"/>
+<text text-anchor="middle" x="331.68" y="-281.71" font-family="DejaVu Sans" font-size="11.00">Rechnung</text>
+<text text-anchor="middle" x="331.68" y="-269.71" font-family="DejaVu Sans" font-size="11.00">erstellen</text>
+</g>
+
+<g id="edge15" class="edge">
+<title>a1&#45;&gt;f5</title>
+<path fill="none" stroke="#0f2130" d="M237.18,-326.76C251.53,-319.58 272.43,-309.13 290.93,-299.89"/>
+<polygon fill="#0f2130" stroke="#0f2130" points="292.45,-301.86 297.62,-296.54 290.26,-297.48 292.45,-301.86"/>
+</g>
+
+<g id="node15" class="node">
+<title>e7</title>
+<polygon fill="#f6d6e6" stroke="#a3426f" points="225.53,-214.38 169.1,-240.64 56.25,-240.64 -0.18,-214.38 56.25,-188.13 169.1,-188.13 225.53,-214.38"/>
+<text text-anchor="middle" x="112.68" y="-217.58" font-family="DejaVu Sans" font-size="11.00">Rad ist verpackt,</text>
+<text text-anchor="middle" x="112.68" y="-205.58" font-family="DejaVu Sans" font-size="11.00">Lieferschein liegt vor</text>
+</g>
+
+<g id="edge16" class="edge">
+<title>f4&#45;&gt;e7</title>
+<path fill="none" stroke="#0f2130" d="M109.07,-260.21C109.38,-256.34 109.72,-252.12 110.06,-247.87"/>
+<polygon fill="#0f2130" stroke="#0f2130" points="112.52,-247.9 110.64,-240.73 107.63,-247.51 112.52,-247.9"/>
+</g>
+
+<g id="node25" class="node">
+<title>o_f4</title>
+<ellipse fill="#fff1c2" stroke="#b08a1b" cx="235.68" cy="-278.51" rx="32.93" ry="18"/>
+<text text-anchor="middle" x="235.68" y="-276.01" font-family="DejaVu Sans" font-size="10.00">Versand</text>
+</g>
+
+<g id="edge26" class="edge">
+<title>f4&#45;&gt;o_f4</title>
+<path fill="none" stroke="#b08a1b" d="M177.68,-278.51C185.98,-278.51 194.29,-278.51 202.6,-278.51"/>
+</g>
+
+<g id="node18" class="node">
+<title>a2</title>
+<ellipse fill="#ffffff" stroke="#0f2130" cx="219.68" cy="-148.26" rx="20" ry="20"/>
+<text text-anchor="middle" x="219.68" y="-145.76" font-family="DejaVu Sans" font-size="10.00">UND</text>
+</g>
+
+<g id="edge18" class="edge">
+<title>e7&#45;&gt;a2</title>
+<path fill="none" stroke="#0f2130" d="M154.66,-188.22C169.02,-179.62 184.54,-170.31 196.81,-162.96"/>
+<polygon fill="#0f2130" stroke="#0f2130" points="198.17,-165 202.91,-159.3 195.65,-160.8 198.17,-165"/>
+</g>
+
+<g id="node17" class="node">
+<title>e8</title>
+<polygon fill="#f6d6e6" stroke="#a3426f" points="405.18,-214.38 366.93,-240.64 290.43,-240.64 252.17,-214.38 290.43,-188.13 366.93,-188.13 405.18,-214.38"/>
+<text text-anchor="middle" x="328.68" y="-217.58" font-family="DejaVu Sans" font-size="11.00">Rechnung ist</text>
+<text text-anchor="middle" x="328.68" y="-205.58" font-family="DejaVu Sans" font-size="11.00">erstellt</text>
+</g>
+
+<g id="edge17" class="edge">
+<title>f5&#45;&gt;e8</title>
+<path fill="none" stroke="#0f2130" d="M330.84,-260.21C330.65,-256.34 330.45,-252.12 330.24,-247.87"/>
+<polygon fill="#0f2130" stroke="#0f2130" points="332.69,-247.6 329.9,-240.73 327.79,-247.84 332.69,-247.6"/>
+</g>
+
+<g id="node26" class="node">
+<title>o_f5</title>
+<ellipse fill="#fff1c2" stroke="#b08a1b" cx="440.68" cy="-278.51" rx="45.15" ry="18"/>
+<text text-anchor="middle" x="440.68" y="-276.01" font-family="DejaVu Sans" font-size="10.00">Buchhaltung</text>
+</g>
+
+<g id="edge27" class="edge">
+<title>f5&#45;&gt;o_f5</title>
+<path fill="none" stroke="#b08a1b" d="M370.42,-278.51C378.66,-278.51 386.89,-278.51 395.12,-278.51"/>
+</g>
+
+<g id="edge19" class="edge">
+<title>e8&#45;&gt;a2</title>
+<path fill="none" stroke="#0f2130" d="M288.09,-189.5C272.8,-180.51 255.94,-170.59 242.78,-162.85"/>
+<polygon fill="#0f2130" stroke="#0f2130" points="243.92,-160.68 236.64,-159.24 241.44,-164.9 243.92,-160.68"/>
+</g>
+
+<g id="node19" class="node">
+<title>f6</title>
+<path fill="#d9eed6" stroke="#3d7a35" d="M278.68,-108.26C278.68,-108.26 160.68,-108.26 160.68,-108.26 154.68,-108.26 148.68,-102.26 148.68,-96.26 148.68,-96.26 148.68,-84.26 148.68,-84.26 148.68,-78.26 154.68,-72.26 160.68,-72.26 160.68,-72.26 278.68,-72.26 278.68,-72.26 284.68,-72.26 290.68,-78.26 290.68,-84.26 290.68,-84.26 290.68,-96.26 290.68,-96.26 290.68,-102.26 284.68,-108.26 278.68,-108.26"/>
+<text text-anchor="middle" x="219.68" y="-93.46" font-family="DejaVu Sans" font-size="11.00">Sendung an Spedition</text>
+<text text-anchor="middle" x="219.68" y="-81.46" font-family="DejaVu Sans" font-size="11.00">übergeben</text>
+</g>
+
+<g id="edge20" class="edge">
+<title>a2&#45;&gt;f6</title>
+<path fill="none" stroke="#0f2130" d="M219.68,-127.98C219.68,-124.03 219.68,-119.82 219.68,-115.71"/>
+<polygon fill="#0f2130" stroke="#0f2130" points="222.13,-115.5 219.68,-108.5 217.23,-115.5 222.13,-115.5"/>
+</g>
+
+<g id="node20" class="node">
+<title>e9</title>
+<polygon fill="#f6d6e6" stroke="#a3426f" points="283.55,-26.13 251.61,-52.38 187.74,-52.38 155.8,-26.13 187.74,0.13 251.61,0.13 283.55,-26.13"/>
+<text text-anchor="middle" x="219.68" y="-29.33" font-family="DejaVu Sans" font-size="11.00">Rad ist</text>
+<text text-anchor="middle" x="219.68" y="-17.33" font-family="DejaVu Sans" font-size="11.00">versendet</text>
+</g>
+
+<g id="edge21" class="edge">
+<title>f6&#45;&gt;e9</title>
+<path fill="none" stroke="#0f2130" d="M219.68,-71.95C219.68,-68.09 219.68,-63.87 219.68,-59.61"/>
+<polygon fill="#0f2130" stroke="#0f2130" points="222.13,-59.47 219.68,-52.47 217.23,-59.47 222.13,-59.47"/>
+</g>
+
+<g id="node27" class="node">
+<title>o_f6</title>
+<ellipse fill="#fff1c2" stroke="#b08a1b" cx="348.68" cy="-90.26" rx="32.93" ry="18"/>
+<text text-anchor="middle" x="348.68" y="-87.76" font-family="DejaVu Sans" font-size="10.00">Versand</text>
+</g>
+
+<g id="edge28" class="edge">
+<title>f6&#45;&gt;o_f6</title>
+<path fill="none" stroke="#b08a1b" d="M290.73,-90.26C299.03,-90.26 307.33,-90.26 315.63,-90.26"/>
+</g>
+</g>
+</svg>
+</div>
+  </div>
+
+  <details id="star1"><summary>Variante ⭐: Zuordnung im Gerüst prüfen</summary>
+    <div class="howto">
+      <p><b>Worum geht es?</b> In Variante ⭐ hast du kein leeres Blatt bekommen, sondern ein <b>Gerüst</b>: Die Form der EPK ist vorgegeben, aber die Felder sind leer. Jedes Feld trägt nur eine <b>Nummer (1–16)</b>, die Kreise heißen <b>K1–K4</b>. Die Beschriftungen stehen durcheinander als <b>Bausteine A–P</b> in der Liste. Deine Aufgabe war: Jeder Nummer den passenden Baustein zuordnen und für jeden Kreis den richtigen Konnektor wählen.</p>
+      <ol>
+        <li><b>Form beachten:</b> In ein Sechseck gehört ein Ereignis (Zustand, „… ist …“, „… liegt vor“), in einen Kasten eine Funktion (Tätigkeit mit Verb). Feld 9 mit dickem Rand ist der Subprozess.</li>
+        <li><b>Von oben nach unten lesen:</b> Feld 1 ist das Startereignis aus M1, Feld 16 das Endereignis. Ereignis und Funktion wechseln sich ab.</li>
+        <li><b>Bei den Zweigen:</b> Links (3–5) läuft der Weg „Rad ist vorrätig“, rechts (6–10) der Weg „Rad ist nicht vorrätig“. Nach K3 stehen links Verpacken (11–12), rechts die Rechnung (13–14).</li>
+        <li><b>Konnektoren:</b> Entscheide für K1–K4, ob genau ein Weg (XOR) oder beide Wege gleichzeitig (UND) gegangen werden. Verzweigung und Zusammenführung haben immer denselben Typ.</li>
+        <li><b>Eintragen und prüfen:</b> Wähle unten zu jeder Nummer den Buchstaben aus deiner Lösung und zu jedem K den Konnektor. Klicke auf „Zuordnung prüfen“: Grün umrandet = richtig, rot = noch falsch. Korrigiere die roten Felder und prüfe erneut.</li>
+      </ol>
+    </div>
+    <div class="two" style="margin-top:16px">
+      <div class="paper" id="pg"><svg id="svg-geruest" class="epk" role="img" aria-label="Gerüst mit Nummern 1 bis 16 und Konnektoren K1 bis K4"  viewBox="0.00 0.00 308.00 921.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 917)">
+<title>G</title>
+<polygon fill="white" stroke="transparent" points="-4,4 -4,-917 304,-917 304,4 -4,4"/>
+
+<g id="node1" class="node">
+<title>e1</title>
+<polygon fill="#f6d6e6" stroke="#a3426f" points="219,-891.5 184.75,-913 116.25,-913 82,-891.5 116.25,-870 184.75,-870 219,-891.5"/>
+<text text-anchor="middle" x="150.5" y="-888" font-family="DejaVu Sans" font-size="15.00">1</text>
+</g>
+
+<g id="node2" class="node">
+<title>f1</title>
+<path fill="#d9eed6" stroke="#3d7a35" d="M207,-850C207,-850 94,-850 94,-850 88,-850 82,-844 82,-838 82,-838 82,-819 82,-819 82,-813 88,-807 94,-807 94,-807 207,-807 207,-807 213,-807 219,-813 219,-819 219,-819 219,-838 219,-838 219,-844 213,-850 207,-850"/>
+<text text-anchor="middle" x="150.5" y="-825" font-family="DejaVu Sans" font-size="15.00">2</text>
+</g>
+
+<g id="edge1" class="edge">
+<title>e1&#45;&gt;f1</title>
+<path fill="none" stroke="#0f2130" d="M150.5,-869.85C150.5,-865.77 150.5,-861.44 150.5,-857.17"/>
+<polygon fill="#0f2130" stroke="#0f2130" points="152.95,-857.13 150.5,-850.13 148.05,-857.13 152.95,-857.13"/>
+</g>
+
+<g id="node3" class="node">
+<title>x1</title>
+<ellipse fill="#ffffff" stroke="#0f2130" cx="150.5" cy="-767" rx="20" ry="20"/>
+<text text-anchor="middle" x="150.5" y="-764.5" font-family="DejaVu Sans" font-size="10.00">K1</text>
+</g>
+
+<g id="edge2" class="edge">
+<title>f1&#45;&gt;x1</title>
+<path fill="none" stroke="#0f2130" d="M150.5,-806.69C150.5,-802.75 150.5,-798.58 150.5,-794.5"/>
+<polygon fill="#0f2130" stroke="#0f2130" points="152.95,-794.3 150.5,-787.3 148.05,-794.3 152.95,-794.3"/>
+</g>
+
+<g id="node4" class="node">
+<title>e2</title>
+<polygon fill="#f6d6e6" stroke="#a3426f" points="138,-705.5 103.75,-727 35.25,-727 1,-705.5 35.25,-684 103.75,-684 138,-705.5"/>
+<text text-anchor="middle" x="69.5" y="-702" font-family="DejaVu Sans" font-size="15.00">3</text>
+</g>
+
+<g id="edge3" class="edge">
+<title>x1&#45;&gt;e2</title>
+<path fill="none" stroke="#0f2130" d="M134.5,-754.24C125.63,-747.73 114.25,-739.37 103.49,-731.47"/>
+<polygon fill="#0f2130" stroke="#0f2130" points="104.7,-729.32 97.61,-727.15 101.8,-733.26 104.7,-729.32"/>
+</g>
+
+<g id="node7" class="node">
+<title>e4</title>
+<polygon fill="#f6d6e6" stroke="#a3426f" points="300,-705.5 265.75,-727 197.25,-727 163,-705.5 197.25,-684 265.75,-684 300,-705.5"/>
+<text text-anchor="middle" x="231.5" y="-702" font-family="DejaVu Sans" font-size="15.00">6</text>
+</g>
+
+<g id="edge4" class="edge">
+<title>x1&#45;&gt;e4</title>
+<path fill="none" stroke="#0f2130" d="M166.5,-754.24C175.37,-747.73 186.75,-739.37 197.51,-731.47"/>
+<polygon fill="#0f2130" stroke="#0f2130" points="199.2,-733.26 203.39,-727.15 196.3,-729.32 199.2,-733.26"/>
+</g>
+
+<g id="node5" class="node">
+<title>f2</title>
+<path fill="#d9eed6" stroke="#3d7a35" d="M126,-664C126,-664 13,-664 13,-664 7,-664 1,-658 1,-652 1,-652 1,-633 1,-633 1,-627 7,-621 13,-621 13,-621 126,-621 126,-621 132,-621 138,-627 138,-633 138,-633 138,-652 138,-652 138,-658 132,-664 126,-664"/>
+<text text-anchor="middle" x="69.5" y="-639" font-family="DejaVu Sans" font-size="15.00">4</text>
+</g>
+
+<g id="edge5" class="edge">
+<title>e2&#45;&gt;f2</title>
+<path fill="none" stroke="#0f2130" d="M69.5,-683.85C69.5,-679.77 69.5,-675.44 69.5,-671.17"/>
+<polygon fill="#0f2130" stroke="#0f2130" points="71.95,-671.13 69.5,-664.13 67.05,-671.13 71.95,-671.13"/>
+</g>
+
+<g id="node6" class="node">
+<title>e3</title>
+<polygon fill="#f6d6e6" stroke="#a3426f" points="138,-516.5 103.75,-538 35.25,-538 1,-516.5 35.25,-495 103.75,-495 138,-516.5"/>
+<text text-anchor="middle" x="69.5" y="-513" font-family="DejaVu Sans" font-size="15.00">5</text>
+</g>
+
+<g id="edge6" class="edge">
+<title>f2&#45;&gt;e3</title>
+<path fill="none" stroke="#0f2130" d="M69.5,-620.75C69.5,-600.09 69.5,-568.26 69.5,-545.4"/>
+<polygon fill="#0f2130" stroke="#0f2130" points="71.95,-545.32 69.5,-538.32 67.05,-545.32 71.95,-545.32"/>
+</g>
+
+<g id="node12" class="node">
+<title>x2</title>
+<ellipse fill="#ffffff" stroke="#0f2130" cx="149.5" cy="-392" rx="20" ry="20"/>
+<text text-anchor="middle" x="149.5" y="-389.5" font-family="DejaVu Sans" font-size="10.00">K2</text>
+</g>
+
+<g id="edge11" class="edge">
+<title>e3&#45;&gt;x2</title>
+<path fill="none" stroke="#0f2130" d="M82.89,-495C97.28,-472.96 120.09,-438.04 134.92,-415.32"/>
+<polygon fill="#0f2130" stroke="#0f2130" points="137.11,-416.46 138.88,-409.26 133,-413.78 137.11,-416.46"/>
+</g>
+
+<g id="node8" class="node">
+<title>f3</title>
+<path fill="#d9eed6" stroke="#3d7a35" d="M288,-664C288,-664 175,-664 175,-664 169,-664 163,-658 163,-652 163,-652 163,-633 163,-633 163,-627 169,-621 175,-621 175,-621 288,-621 288,-621 294,-621 300,-627 300,-633 300,-633 300,-652 300,-652 300,-658 294,-664 288,-664"/>
+<text text-anchor="middle" x="231.5" y="-639" font-family="DejaVu Sans" font-size="15.00">7</text>
+</g>
+
+<g id="edge7" class="edge">
+<title>e4&#45;&gt;f3</title>
+<path fill="none" stroke="#0f2130" d="M231.5,-683.85C231.5,-679.77 231.5,-675.44 231.5,-671.17"/>
+<polygon fill="#0f2130" stroke="#0f2130" points="233.95,-671.13 231.5,-664.13 229.05,-671.13 233.95,-671.13"/>
+</g>
+
+<g id="node9" class="node">
+<title>e5</title>
+<polygon fill="#f6d6e6" stroke="#a3426f" points="300,-579.5 265.75,-601 197.25,-601 163,-579.5 197.25,-558 265.75,-558 300,-579.5"/>
+<text text-anchor="middle" x="231.5" y="-576" font-family="DejaVu Sans" font-size="15.00">8</text>
+</g>
+
+<g id="edge8" class="edge">
+<title>f3&#45;&gt;e5</title>
+<path fill="none" stroke="#0f2130" d="M231.5,-620.85C231.5,-616.77 231.5,-612.44 231.5,-608.17"/>
+<polygon fill="#0f2130" stroke="#0f2130" points="233.95,-608.13 231.5,-601.13 229.05,-608.13 233.95,-608.13"/>
+</g>
+
+<g id="node10" class="node">
+<title>s1</title>
+<path fill="#d9eed6" stroke="#3d7a35" stroke-width="3" d="M288,-538C288,-538 175,-538 175,-538 169,-538 163,-532 163,-526 163,-526 163,-507 163,-507 163,-501 169,-495 175,-495 175,-495 288,-495 288,-495 294,-495 300,-501 300,-507 300,-507 300,-526 300,-526 300,-532 294,-538 288,-538"/>
+<text text-anchor="middle" x="231.5" y="-513" font-family="DejaVu Sans" font-size="15.00">9</text>
+</g>
+
+<g id="edge9" class="edge">
+<title>e5&#45;&gt;s1</title>
+<path fill="none" stroke="#0f2130" d="M231.5,-557.85C231.5,-553.77 231.5,-549.44 231.5,-545.17"/>
+<polygon fill="#0f2130" stroke="#0f2130" points="233.95,-545.13 231.5,-538.13 229.05,-545.13 233.95,-545.13"/>
+</g>
+
+<g id="node11" class="node">
+<title>e6</title>
+<polygon fill="#f6d6e6" stroke="#a3426f" points="286,-453.5 251.75,-475 183.25,-475 149,-453.5 183.25,-432 251.75,-432 286,-453.5"/>
+<text text-anchor="middle" x="217.5" y="-450" font-family="DejaVu Sans" font-size="15.00">10</text>
+</g>
+
+<g id="edge10" class="edge">
+<title>s1&#45;&gt;e6</title>
+<path fill="none" stroke="#0f2130" d="M226.76,-494.85C225.83,-490.77 224.83,-486.44 223.85,-482.17"/>
+<polygon fill="#0f2130" stroke="#0f2130" points="226.19,-481.41 222.23,-475.13 221.41,-482.5 226.19,-481.41"/>
+</g>
+
+<g id="edge12" class="edge">
+<title>e6&#45;&gt;x2</title>
+<path fill="none" stroke="#0f2130" d="M193.72,-431.69C185.9,-424.85 177.3,-417.32 169.77,-410.74"/>
+<polygon fill="#0f2130" stroke="#0f2130" points="171.14,-408.68 164.25,-405.91 167.91,-412.36 171.14,-408.68"/>
+</g>
+
+<g id="node13" class="node">
+<title>a1</title>
+<ellipse fill="#ffffff" stroke="#0f2130" cx="149.5" cy="-332" rx="20" ry="20"/>
+<text text-anchor="middle" x="149.5" y="-329.5" font-family="DejaVu Sans" font-size="10.00">K3</text>
+</g>
+
+<g id="edge13" class="edge">
+<title>x2&#45;&gt;a1</title>
+<path fill="none" stroke="#0f2130" d="M149.5,-371.69C149.5,-367.63 149.5,-363.3 149.5,-359.04"/>
+<polygon fill="#0f2130" stroke="#0f2130" points="151.95,-359.03 149.5,-352.03 147.05,-359.03 151.95,-359.03"/>
+</g>
+
+<g id="node14" class="node">
+<title>f4</title>
+<path fill="#d9eed6" stroke="#3d7a35" d="M125,-292C125,-292 12,-292 12,-292 6,-292 0,-286 0,-280 0,-280 0,-261 0,-261 0,-255 6,-249 12,-249 12,-249 125,-249 125,-249 131,-249 137,-255 137,-261 137,-261 137,-280 137,-280 137,-286 131,-292 125,-292"/>
+<text text-anchor="middle" x="68.5" y="-267" font-family="DejaVu Sans" font-size="15.00">11</text>
+</g>
+
+<g id="edge14" class="edge">
+<title>a1&#45;&gt;f4</title>
+<path fill="none" stroke="#0f2130" d="M133.5,-319.24C124.63,-312.73 113.25,-304.37 102.49,-296.47"/>
+<polygon fill="#0f2130" stroke="#0f2130" points="103.7,-294.32 96.61,-292.15 100.8,-298.26 103.7,-294.32"/>
+</g>
+
+<g id="node16" class="node">
+<title>f5</title>
+<path fill="#d9eed6" stroke="#3d7a35" d="M287,-292C287,-292 174,-292 174,-292 168,-292 162,-286 162,-280 162,-280 162,-261 162,-261 162,-255 168,-249 174,-249 174,-249 287,-249 287,-249 293,-249 299,-255 299,-261 299,-261 299,-280 299,-280 299,-286 293,-292 287,-292"/>
+<text text-anchor="middle" x="230.5" y="-267" font-family="DejaVu Sans" font-size="15.00">13</text>
+</g>
+
+<g id="edge15" class="edge">
+<title>a1&#45;&gt;f5</title>
+<path fill="none" stroke="#0f2130" d="M165.5,-319.24C174.37,-312.73 185.75,-304.37 196.51,-296.47"/>
+<polygon fill="#0f2130" stroke="#0f2130" points="198.2,-298.26 202.39,-292.15 195.3,-294.32 198.2,-298.26"/>
+</g>
+
+<g id="node15" class="node">
+<title>e7</title>
+<polygon fill="#f6d6e6" stroke="#a3426f" points="137,-207.5 102.75,-229 34.25,-229 0,-207.5 34.25,-186 102.75,-186 137,-207.5"/>
+<text text-anchor="middle" x="68.5" y="-204" font-family="DejaVu Sans" font-size="15.00">12</text>
+</g>
+
+<g id="edge16" class="edge">
+<title>f4&#45;&gt;e7</title>
+<path fill="none" stroke="#0f2130" d="M68.5,-248.85C68.5,-244.77 68.5,-240.44 68.5,-236.17"/>
+<polygon fill="#0f2130" stroke="#0f2130" points="70.95,-236.13 68.5,-229.13 66.05,-236.13 70.95,-236.13"/>
+</g>
+
+<g id="node18" class="node">
+<title>a2</title>
+<ellipse fill="#ffffff" stroke="#0f2130" cx="149.5" cy="-146" rx="20" ry="20"/>
+<text text-anchor="middle" x="149.5" y="-143.5" font-family="DejaVu Sans" font-size="10.00">K4</text>
+</g>
+
+<g id="edge18" class="edge">
+<title>e7&#45;&gt;a2</title>
+<path fill="none" stroke="#0f2130" d="M96.83,-185.69C107.11,-178.14 118.53,-169.75 128.11,-162.71"/>
+<polygon fill="#0f2130" stroke="#0f2130" points="129.62,-164.64 133.81,-158.53 126.72,-160.69 129.62,-164.64"/>
+</g>
+
+<g id="node17" class="node">
+<title>e8</title>
+<polygon fill="#f6d6e6" stroke="#a3426f" points="299,-207.5 264.75,-229 196.25,-229 162,-207.5 196.25,-186 264.75,-186 299,-207.5"/>
+<text text-anchor="middle" x="230.5" y="-204" font-family="DejaVu Sans" font-size="15.00">14</text>
+</g>
+
+<g id="edge17" class="edge">
+<title>f5&#45;&gt;e8</title>
+<path fill="none" stroke="#0f2130" d="M230.5,-248.85C230.5,-244.77 230.5,-240.44 230.5,-236.17"/>
+<polygon fill="#0f2130" stroke="#0f2130" points="232.95,-236.13 230.5,-229.13 228.05,-236.13 232.95,-236.13"/>
+</g>
+
+<g id="edge19" class="edge">
+<title>e8&#45;&gt;a2</title>
+<path fill="none" stroke="#0f2130" d="M202.17,-185.69C191.89,-178.14 180.47,-169.75 170.89,-162.71"/>
+<polygon fill="#0f2130" stroke="#0f2130" points="172.28,-160.69 165.19,-158.53 169.38,-164.64 172.28,-160.69"/>
+</g>
+
+<g id="node19" class="node">
+<title>f6</title>
+<path fill="#d9eed6" stroke="#3d7a35" d="M206,-106C206,-106 93,-106 93,-106 87,-106 81,-100 81,-94 81,-94 81,-75 81,-75 81,-69 87,-63 93,-63 93,-63 206,-63 206,-63 212,-63 218,-69 218,-75 218,-75 218,-94 218,-94 218,-100 212,-106 206,-106"/>
+<text text-anchor="middle" x="149.5" y="-81" font-family="DejaVu Sans" font-size="15.00">15</text>
+</g>
+
+<g id="edge20" class="edge">
+<title>a2&#45;&gt;f6</title>
+<path fill="none" stroke="#0f2130" d="M149.5,-125.85C149.5,-121.84 149.5,-117.54 149.5,-113.3"/>
+<polygon fill="#0f2130" stroke="#0f2130" points="151.95,-113.26 149.5,-106.26 147.05,-113.26 151.95,-113.26"/>
+</g>
+
+<g id="node20" class="node">
+<title>e9</title>
+<polygon fill="#f6d6e6" stroke="#a3426f" points="218,-21.5 183.75,-43 115.25,-43 81,-21.5 115.25,0 183.75,0 218,-21.5"/>
+<text text-anchor="middle" x="149.5" y="-18" font-family="DejaVu Sans" font-size="15.00">16</text>
+</g>
+
+<g id="edge21" class="edge">
+<title>f6&#45;&gt;e9</title>
+<path fill="none" stroke="#0f2130" d="M149.5,-62.85C149.5,-58.77 149.5,-54.44 149.5,-50.17"/>
+<polygon fill="#0f2130" stroke="#0f2130" points="151.95,-50.13 149.5,-43.13 147.05,-50.13 151.95,-50.13"/>
+</g>
+</g>
+</svg>
+</div>
+      <div>
+        <h3 style="margin-top:0">Bausteine (durcheinander)</h3>
+        <ul class="bst" id="bst"></ul>
+      </div>
+    </div>
+    <h3>Deine Zuordnung: Nummer → Baustein</h3>
+    <div class="grid16" id="g16"></div>
+    <h3>Konnektoren von oben nach unten</h3>
+    <div class="grid16" id="gk"></div>
+    <div class="btns"><button class="solid" id="b2check">Zuordnung prüfen</button></div>
+    <div class="fb" id="f2" aria-live="polite"></div>
+  </details>
+
+  <details><summary>Selbstkontrolle: Checkliste</summary>
+    <div id="chk"></div>
+    <div class="fb" id="fchk" aria-live="polite"></div>
+  </details>
+</div></section>
+
+<style>
+.qa{display:grid;gap:18px;margin-top:10px}
+.qa article{background:var(--panel);border-radius:14px;padding:18px}
+textarea{width:100%;min-height:96px;border-radius:10px;border:2px solid var(--line);background:var(--bg);padding:10px}
+.sol{display:none;margin-top:12px;padding:14px 16px;border-radius:10px;border-left:6px solid var(--green);background:var(--bg)}.sol.on{display:block}
+</style>
+<section id="a3"><div class="wrap">
+  <div class="tag" style="--c:var(--amber)">Aufgabe 3 · Konnektoren begründen</div>
+  <h2>Erst selbst formulieren, dann vergleichen</h2>
+  <div class="qa" data-qa="3"></div>
+</div></section>
+
+<style>
+.hits{display:grid;gap:10px;margin-top:16px}
+.hit{padding:12px 14px;border-radius:10px;background:var(--panel);border-left:6px solid var(--line)}
+.hit.on{border-left-color:var(--green)}.hit b{display:block}
+#svg-fehler g.node,#svg-fehler g.edge{cursor:pointer}
+#svg-fehler g.found polygon,#svg-fehler g.found path{stroke:#00a05a;stroke-width:5}
+#svg-fehler g.miss polygon,#svg-fehler g.miss path{stroke:#e6261f;stroke-width:4}
+</style>
+<section id="a4"><div class="wrap">
+  <div class="tag" style="--c:var(--green)">Aufgabe 4 · Fehlersuche</div>
+  <div class="two">
+    <div>
+      <h2>Finde die vier Fehler durch Klicken</h2>
+      <p>Klicke in der EPK des Praktikanten auf die Stellen, die gegen eine EPK-Regel verstoßen – auch Pfeile kann man anklicken. Gefundene Fehler werden grün.</p>
+      <p class="fb" id="f4" aria-live="polite">0 von 4 Fehlern gefunden</p>
+      <div class="hits" id="hits"></div>
+      <div class="btns"><button id="b4show">Korrigierte EPK zeigen</button><button id="b4reset">Neu starten</button></div>
+    </div>
+    <div>
+      <div class="paper" id="p4a"><svg id="svg-fehler" class="epk" role="img"  viewBox="0.00 0.00 325.15 544.77" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 540.77)">
+<title>G</title>
+<polygon fill="white" stroke="transparent" points="-4,4 -4,-540.77 321.15,-540.77 321.15,4 -4,4"/>
+
+<g id="node1" class="node">
+<title>f0</title>
+<path fill="#d9eed6" stroke="#3d7a35" d="M198.88,-536.77C198.88,-536.77 127.88,-536.77 127.88,-536.77 121.88,-536.77 115.88,-530.77 115.88,-524.77 115.88,-524.77 115.88,-512.77 115.88,-512.77 115.88,-506.77 121.88,-500.77 127.88,-500.77 127.88,-500.77 198.88,-500.77 198.88,-500.77 204.88,-500.77 210.88,-506.77 210.88,-512.77 210.88,-512.77 210.88,-524.77 210.88,-524.77 210.88,-530.77 204.88,-536.77 198.88,-536.77"/>
+<text text-anchor="middle" x="163.38" y="-521.97" font-family="DejaVu Sans" font-size="11.00">Rücksendung</text>
+<text text-anchor="middle" x="163.38" y="-509.97" font-family="DejaVu Sans" font-size="11.00">annehmen</text>
+</g>
+
+<g id="node2" class="node">
+<title>e1</title>
+<polygon fill="#f6d6e6" stroke="#a3426f" points="257.18,-454.64 210.28,-480.9 116.49,-480.9 69.59,-454.64 116.49,-428.38 210.28,-428.38 257.18,-454.64"/>
+<text text-anchor="middle" x="163.38" y="-457.84" font-family="DejaVu Sans" font-size="11.00">Rücksendung</text>
+<text text-anchor="middle" x="163.38" y="-445.84" font-family="DejaVu Sans" font-size="11.00">ist angenommen</text>
+</g>
+
+<g id="edge1" class="edge">
+<title>f0&#45;&gt;e1</title>
+<path fill="none" stroke="#0f2130" d="M163.38,-500.46C163.38,-496.6 163.38,-492.38 163.38,-488.12"/>
+<polygon fill="#0f2130" stroke="#0f2130" points="165.83,-487.98 163.38,-480.98 160.93,-487.98 165.83,-487.98"/>
+</g>
+
+<g id="node3" class="node">
+<title>f1</title>
+<path fill="#d9eed6" stroke="#3d7a35" d="M208.88,-408.51C208.88,-408.51 117.88,-408.51 117.88,-408.51 111.88,-408.51 105.88,-402.51 105.88,-396.51 105.88,-396.51 105.88,-384.51 105.88,-384.51 105.88,-378.51 111.88,-372.51 117.88,-372.51 117.88,-372.51 208.88,-372.51 208.88,-372.51 214.88,-372.51 220.88,-378.51 220.88,-384.51 220.88,-384.51 220.88,-396.51 220.88,-396.51 220.88,-402.51 214.88,-408.51 208.88,-408.51"/>
+<text text-anchor="middle" x="163.38" y="-393.71" font-family="DejaVu Sans" font-size="11.00">Rad auf Schäden</text>
+<text text-anchor="middle" x="163.38" y="-381.71" font-family="DejaVu Sans" font-size="11.00">prüfen</text>
+</g>
+
+<g id="edge2" class="edge">
+<title>e1&#45;&gt;f1</title>
+<path fill="none" stroke="#0f2130" d="M163.38,-428.37C163.38,-424.25 163.38,-420 163.38,-415.9"/>
+<polygon fill="#0f2130" stroke="#0f2130" points="165.83,-415.78 163.38,-408.78 160.93,-415.78 165.83,-415.78"/>
+</g>
+
+<g id="node4" class="node">
+<title>x1</title>
+<ellipse fill="#ffffff" stroke="#0f2130" cx="163.38" cy="-332.51" rx="20" ry="20"/>
+<text text-anchor="middle" x="163.38" y="-330.01" font-family="DejaVu Sans" font-size="10.00">XOR</text>
+</g>
+
+<g id="edge3" class="edge">
+<title>f1&#45;&gt;x1</title>
+<path fill="none" stroke="#0f2130" d="M163.38,-372.41C163.38,-368.45 163.38,-364.15 163.38,-359.9"/>
+<polygon fill="#0f2130" stroke="#0f2130" points="165.83,-359.86 163.38,-352.86 160.93,-359.86 165.83,-359.86"/>
+</g>
+
+<g id="node5" class="node">
+<title>e2</title>
+<polygon fill="#f6d6e6" stroke="#a3426f" points="156.65,-266.38 117.52,-292.64 39.25,-292.64 0.12,-266.38 39.25,-240.13 117.52,-240.13 156.65,-266.38"/>
+<text text-anchor="middle" x="78.38" y="-269.58" font-family="DejaVu Sans" font-size="11.00">Rad ist</text>
+<text text-anchor="middle" x="78.38" y="-257.58" font-family="DejaVu Sans" font-size="11.00">unbeschädigt</text>
+</g>
+
+<g id="edge4" class="edge">
+<title>x1&#45;&gt;e2</title>
+<path fill="none" stroke="#0f2130" d="M147.79,-319.75C139.3,-313.34 128.37,-305.1 117.71,-297.06"/>
+<polygon fill="#0f2130" stroke="#0f2130" points="118.9,-294.88 111.84,-292.62 115.95,-298.79 118.9,-294.88"/>
+</g>
+
+<g id="node8" class="node">
+<title>e4</title>
+<polygon fill="#f6d6e6" stroke="#a3426f" points="316.92,-266.38 283.15,-292.64 215.61,-292.64 181.84,-266.38 215.61,-240.13 283.15,-240.13 316.92,-266.38"/>
+<text text-anchor="middle" x="249.38" y="-269.58" font-family="DejaVu Sans" font-size="11.00">Rad ist</text>
+<text text-anchor="middle" x="249.38" y="-257.58" font-family="DejaVu Sans" font-size="11.00">beschädigt</text>
+</g>
+
+<g id="edge5" class="edge">
+<title>x1&#45;&gt;e4</title>
+<path fill="none" stroke="#0f2130" d="M179.16,-319.75C187.83,-313.28 199.01,-304.95 209.89,-296.83"/>
+<polygon fill="#0f2130" stroke="#0f2130" points="211.39,-298.77 215.54,-292.62 208.46,-294.84 211.39,-298.77"/>
+</g>
+
+<g id="node6" class="node">
+<title>f2</title>
+<path fill="#d9eed6" stroke="#3d7a35" d="M104.38,-220.26C104.38,-220.26 54.38,-220.26 54.38,-220.26 48.38,-220.26 42.38,-214.26 42.38,-208.26 42.38,-208.26 42.38,-196.26 42.38,-196.26 42.38,-190.26 48.38,-184.26 54.38,-184.26 54.38,-184.26 104.38,-184.26 104.38,-184.26 110.38,-184.26 116.38,-190.26 116.38,-196.26 116.38,-196.26 116.38,-208.26 116.38,-208.26 116.38,-214.26 110.38,-220.26 104.38,-220.26"/>
+<text text-anchor="middle" x="79.38" y="-205.46" font-family="DejaVu Sans" font-size="11.00">Kaufpreis</text>
+<text text-anchor="middle" x="79.38" y="-193.46" font-family="DejaVu Sans" font-size="11.00">erstatten</text>
+</g>
+
+<g id="edge6" class="edge">
+<title>e2&#45;&gt;f2</title>
+<path fill="none" stroke="#0f2130" d="M78.79,-240.11C78.86,-236 78.93,-231.74 78.99,-227.65"/>
+<polygon fill="#0f2130" stroke="#0f2130" points="81.44,-227.56 79.11,-220.52 76.54,-227.48 81.44,-227.56"/>
+</g>
+
+<g id="node7" class="node">
+<title>e3</title>
+<polygon fill="#f6d6e6" stroke="#a3426f" points="159.22,-82.13 122.8,-108.38 49.97,-108.38 13.55,-82.13 49.97,-55.87 122.8,-55.87 159.22,-82.13"/>
+<text text-anchor="middle" x="86.38" y="-85.33" font-family="DejaVu Sans" font-size="11.00">Kaufpreis</text>
+<text text-anchor="middle" x="86.38" y="-73.33" font-family="DejaVu Sans" font-size="11.00">ist erstattet</text>
+</g>
+
+<g id="edge7" class="edge">
+<title>f2&#45;&gt;e3</title>
+<path fill="none" stroke="#0f2130" d="M80.4,-184.08C81.46,-166.26 83.13,-137.95 84.45,-115.84"/>
+<polygon fill="#0f2130" stroke="#0f2130" points="86.91,-115.74 84.87,-108.61 82.01,-115.45 86.91,-115.74"/>
+</g>
+
+<g id="node12" class="node">
+<title>f5</title>
+<path fill="#d9eed6" stroke="#3d7a35" d="M198.38,-36C198.38,-36 134.38,-36 134.38,-36 128.38,-36 122.38,-30 122.38,-24 122.38,-24 122.38,-12 122.38,-12 122.38,-6 128.38,0 134.38,0 134.38,0 198.38,0 198.38,0 204.38,0 210.38,-6 210.38,-12 210.38,-12 210.38,-24 210.38,-24 210.38,-30 204.38,-36 198.38,-36"/>
+<text text-anchor="middle" x="166.38" y="-21.2" font-family="DejaVu Sans" font-size="11.00">Vorgang</text>
+<text text-anchor="middle" x="166.38" y="-9.2" font-family="DejaVu Sans" font-size="11.00">abschließen</text>
+</g>
+
+<g id="edge11" class="edge">
+<title>e3&#45;&gt;f5</title>
+<path fill="none" stroke="#0f2130" d="M118.92,-55.86C125.41,-50.82 132.18,-45.56 138.5,-40.66"/>
+<polygon fill="#0f2130" stroke="#0f2130" points="140.13,-42.49 144.15,-36.26 137.12,-38.62 140.13,-42.49"/>
+</g>
+
+<g id="node9" class="node">
+<title>f3</title>
+<path fill="#d9eed6" stroke="#3d7a35" d="M280.88,-220.26C280.88,-220.26 215.88,-220.26 215.88,-220.26 209.88,-220.26 203.88,-214.26 203.88,-208.26 203.88,-208.26 203.88,-196.26 203.88,-196.26 203.88,-190.26 209.88,-184.26 215.88,-184.26 215.88,-184.26 280.88,-184.26 280.88,-184.26 286.88,-184.26 292.88,-190.26 292.88,-196.26 292.88,-196.26 292.88,-208.26 292.88,-208.26 292.88,-214.26 286.88,-220.26 280.88,-220.26"/>
+<text text-anchor="middle" x="248.38" y="-205.46" font-family="DejaVu Sans" font-size="11.00">Reparatur</text>
+<text text-anchor="middle" x="248.38" y="-193.46" font-family="DejaVu Sans" font-size="11.00">beauftragen</text>
+</g>
+
+<g id="edge8" class="edge">
+<title>e4&#45;&gt;f3</title>
+<path fill="none" stroke="#0f2130" d="M248.98,-240.11C248.91,-236 248.84,-231.74 248.78,-227.65"/>
+<polygon fill="#0f2130" stroke="#0f2130" points="251.22,-227.48 248.66,-220.52 246.32,-227.56 251.22,-227.48"/>
+</g>
+
+<g id="node10" class="node">
+<title>f4</title>
+<path fill="#d9eed6" stroke="#3d7a35" d="M278.38,-164.26C278.38,-164.26 216.38,-164.26 216.38,-164.26 210.38,-164.26 204.38,-158.26 204.38,-152.26 204.38,-152.26 204.38,-140.26 204.38,-140.26 204.38,-134.26 210.38,-128.26 216.38,-128.26 216.38,-128.26 278.38,-128.26 278.38,-128.26 284.38,-128.26 290.38,-134.26 290.38,-140.26 290.38,-140.26 290.38,-152.26 290.38,-152.26 290.38,-158.26 284.38,-164.26 278.38,-164.26"/>
+<text text-anchor="middle" x="247.38" y="-149.46" font-family="DejaVu Sans" font-size="11.00">Kunden</text>
+<text text-anchor="middle" x="247.38" y="-137.46" font-family="DejaVu Sans" font-size="11.00">informieren</text>
+</g>
+
+<g id="edge9" class="edge">
+<title>f3&#45;&gt;f4</title>
+<path fill="none" stroke="#0f2130" d="M248.07,-184.17C247.99,-180.13 247.91,-175.75 247.83,-171.46"/>
+<polygon fill="#0f2130" stroke="#0f2130" points="250.28,-171.37 247.7,-164.42 245.38,-171.46 250.28,-171.37"/>
+</g>
+
+<g id="node11" class="node">
+<title>e5</title>
+<polygon fill="#f6d6e6" stroke="#a3426f" points="310.12,-82.13 278.75,-108.38 216.01,-108.38 184.64,-82.13 216.01,-55.87 278.75,-55.87 310.12,-82.13"/>
+<text text-anchor="middle" x="247.38" y="-85.33" font-family="DejaVu Sans" font-size="11.00">Kunde ist</text>
+<text text-anchor="middle" x="247.38" y="-73.33" font-family="DejaVu Sans" font-size="11.00">informiert</text>
+</g>
+
+<g id="edge10" class="edge">
+<title>f4&#45;&gt;e5</title>
+<path fill="none" stroke="#0f2130" d="M247.38,-127.95C247.38,-124.09 247.38,-119.87 247.38,-115.61"/>
+<polygon fill="#0f2130" stroke="#0f2130" points="249.83,-115.47 247.38,-108.47 244.93,-115.47 249.83,-115.47"/>
+</g>
+
+<g id="edge12" class="edge">
+<title>e5&#45;&gt;f5</title>
+<path fill="none" stroke="#0f2130" d="M214.9,-56.22C208.17,-51.05 201.12,-45.64 194.55,-40.6"/>
+<polygon fill="#0f2130" stroke="#0f2130" points="195.72,-38.41 188.67,-36.09 192.73,-42.3 195.72,-38.41"/>
+</g>
+</g>
+</svg>
+</div>
+      <div class="paper" id="p4b" hidden><svg id="svg-fehler_lsg" class="epk" role="img"  viewBox="0.00 0.00 332.95 837.79" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 833.79)">
+<title>G</title>
+<polygon fill="white" stroke="transparent" points="-4,4 -4,-833.79 328.95,-833.79 328.95,4 -4,4"/>
+
+<g id="node1" class="node">
+<title>n0</title>
+<polygon fill="#fde2d3" stroke="#c1652b" stroke-width="2.5" points="250.61,-803.66 207,-829.92 119.77,-829.92 76.15,-803.66 119.77,-777.41 207,-777.41 250.61,-803.66"/>
+<text text-anchor="middle" x="163.38" y="-806.86" font-family="DejaVu Sans" font-size="11.00">Rücksendung</text>
+<text text-anchor="middle" x="163.38" y="-794.86" font-family="DejaVu Sans" font-size="11.00">ist eingetroffen</text>
+</g>
+
+<g id="node2" class="node">
+<title>f0</title>
+<path fill="#d9eed6" stroke="#3d7a35" d="M198.88,-757.53C198.88,-757.53 127.88,-757.53 127.88,-757.53 121.88,-757.53 115.88,-751.53 115.88,-745.53 115.88,-745.53 115.88,-733.53 115.88,-733.53 115.88,-727.53 121.88,-721.53 127.88,-721.53 127.88,-721.53 198.88,-721.53 198.88,-721.53 204.88,-721.53 210.88,-727.53 210.88,-733.53 210.88,-733.53 210.88,-745.53 210.88,-745.53 210.88,-751.53 204.88,-757.53 198.88,-757.53"/>
+<text text-anchor="middle" x="163.38" y="-742.73" font-family="DejaVu Sans" font-size="11.00">Rücksendung</text>
+<text text-anchor="middle" x="163.38" y="-730.73" font-family="DejaVu Sans" font-size="11.00">annehmen</text>
+</g>
+
+<g id="edge1" class="edge">
+<title>n0&#45;&gt;f0</title>
+<path fill="none" stroke="#0f2130" d="M163.38,-777.39C163.38,-773.28 163.38,-769.02 163.38,-764.93"/>
+<polygon fill="#0f2130" stroke="#0f2130" points="165.83,-764.8 163.38,-757.8 160.93,-764.8 165.83,-764.8"/>
+</g>
+
+<g id="node3" class="node">
+<title>e1</title>
+<polygon fill="#f6d6e6" stroke="#a3426f" points="257.18,-675.41 210.28,-701.66 116.49,-701.66 69.59,-675.41 116.49,-649.15 210.28,-649.15 257.18,-675.41"/>
+<text text-anchor="middle" x="163.38" y="-678.61" font-family="DejaVu Sans" font-size="11.00">Rücksendung</text>
+<text text-anchor="middle" x="163.38" y="-666.61" font-family="DejaVu Sans" font-size="11.00">ist angenommen</text>
+</g>
+
+<g id="edge2" class="edge">
+<title>f0&#45;&gt;e1</title>
+<path fill="none" stroke="#0f2130" d="M163.38,-721.23C163.38,-717.36 163.38,-713.14 163.38,-708.89"/>
+<polygon fill="#0f2130" stroke="#0f2130" points="165.83,-708.75 163.38,-701.75 160.93,-708.75 165.83,-708.75"/>
+</g>
+
+<g id="node4" class="node">
+<title>f1</title>
+<path fill="#d9eed6" stroke="#3d7a35" d="M208.88,-629.28C208.88,-629.28 117.88,-629.28 117.88,-629.28 111.88,-629.28 105.88,-623.28 105.88,-617.28 105.88,-617.28 105.88,-605.28 105.88,-605.28 105.88,-599.28 111.88,-593.28 117.88,-593.28 117.88,-593.28 208.88,-593.28 208.88,-593.28 214.88,-593.28 220.88,-599.28 220.88,-605.28 220.88,-605.28 220.88,-617.28 220.88,-617.28 220.88,-623.28 214.88,-629.28 208.88,-629.28"/>
+<text text-anchor="middle" x="163.38" y="-614.48" font-family="DejaVu Sans" font-size="11.00">Rad auf Schäden</text>
+<text text-anchor="middle" x="163.38" y="-602.48" font-family="DejaVu Sans" font-size="11.00">prüfen</text>
+</g>
+
+<g id="edge3" class="edge">
+<title>e1&#45;&gt;f1</title>
+<path fill="none" stroke="#0f2130" d="M163.38,-649.14C163.38,-645.02 163.38,-640.77 163.38,-636.67"/>
+<polygon fill="#0f2130" stroke="#0f2130" points="165.83,-636.54 163.38,-629.54 160.93,-636.54 165.83,-636.54"/>
+</g>
+
+<g id="node5" class="node">
+<title>x1</title>
+<ellipse fill="#ffffff" stroke="#0f2130" cx="163.38" cy="-553.28" rx="20" ry="20"/>
+<text text-anchor="middle" x="163.38" y="-550.78" font-family="DejaVu Sans" font-size="10.00">XOR</text>
+</g>
+
+<g id="edge4" class="edge">
+<title>f1&#45;&gt;x1</title>
+<path fill="none" stroke="#0f2130" d="M163.38,-593.17C163.38,-589.22 163.38,-584.92 163.38,-580.67"/>
+<polygon fill="#0f2130" stroke="#0f2130" points="165.83,-580.63 163.38,-573.63 160.93,-580.63 165.83,-580.63"/>
+</g>
+
+<g id="node6" class="node">
+<title>e2</title>
+<polygon fill="#f6d6e6" stroke="#a3426f" points="156.65,-487.15 117.52,-513.41 39.25,-513.41 0.12,-487.15 39.25,-460.89 117.52,-460.89 156.65,-487.15"/>
+<text text-anchor="middle" x="78.38" y="-490.35" font-family="DejaVu Sans" font-size="11.00">Rad ist</text>
+<text text-anchor="middle" x="78.38" y="-478.35" font-family="DejaVu Sans" font-size="11.00">unbeschädigt</text>
+</g>
+
+<g id="edge5" class="edge">
+<title>x1&#45;&gt;e2</title>
+<path fill="none" stroke="#0f2130" d="M147.79,-540.52C139.3,-534.11 128.37,-525.87 117.71,-517.82"/>
+<polygon fill="#0f2130" stroke="#0f2130" points="118.9,-515.65 111.84,-513.39 115.95,-519.56 118.9,-515.65"/>
+</g>
+
+<g id="node9" class="node">
+<title>e4</title>
+<polygon fill="#f6d6e6" stroke="#a3426f" points="316.92,-487.15 283.15,-513.41 215.61,-513.41 181.84,-487.15 215.61,-460.89 283.15,-460.89 316.92,-487.15"/>
+<text text-anchor="middle" x="249.38" y="-490.35" font-family="DejaVu Sans" font-size="11.00">Rad ist</text>
+<text text-anchor="middle" x="249.38" y="-478.35" font-family="DejaVu Sans" font-size="11.00">beschädigt</text>
+</g>
+
+<g id="edge6" class="edge">
+<title>x1&#45;&gt;e4</title>
+<path fill="none" stroke="#0f2130" d="M179.16,-540.52C187.83,-534.05 199.01,-525.71 209.89,-517.6"/>
+<polygon fill="#0f2130" stroke="#0f2130" points="211.39,-519.54 215.54,-513.39 208.46,-515.61 211.39,-519.54"/>
+</g>
+
+<g id="node7" class="node">
+<title>f2</title>
+<path fill="#d9eed6" stroke="#3d7a35" d="M107.38,-441.02C107.38,-441.02 57.38,-441.02 57.38,-441.02 51.38,-441.02 45.38,-435.02 45.38,-429.02 45.38,-429.02 45.38,-417.02 45.38,-417.02 45.38,-411.02 51.38,-405.02 57.38,-405.02 57.38,-405.02 107.38,-405.02 107.38,-405.02 113.38,-405.02 119.38,-411.02 119.38,-417.02 119.38,-417.02 119.38,-429.02 119.38,-429.02 119.38,-435.02 113.38,-441.02 107.38,-441.02"/>
+<text text-anchor="middle" x="82.38" y="-426.22" font-family="DejaVu Sans" font-size="11.00">Kaufpreis</text>
+<text text-anchor="middle" x="82.38" y="-414.22" font-family="DejaVu Sans" font-size="11.00">erstatten</text>
+</g>
+
+<g id="edge7" class="edge">
+<title>e2&#45;&gt;f2</title>
+<path fill="none" stroke="#0f2130" d="M80.01,-460.88C80.28,-456.77 80.55,-452.51 80.81,-448.42"/>
+<polygon fill="#0f2130" stroke="#0f2130" points="83.27,-448.43 81.27,-441.29 78.38,-448.12 83.27,-448.43"/>
+</g>
+
+<g id="node8" class="node">
+<title>e3</title>
+<polygon fill="#f6d6e6" stroke="#a3426f" points="177.22,-286.64 140.8,-312.9 67.97,-312.9 31.55,-286.64 67.97,-260.38 140.8,-260.38 177.22,-286.64"/>
+<text text-anchor="middle" x="104.38" y="-289.84" font-family="DejaVu Sans" font-size="11.00">Kaufpreis</text>
+<text text-anchor="middle" x="104.38" y="-277.84" font-family="DejaVu Sans" font-size="11.00">ist erstattet</text>
+</g>
+
+<g id="edge8" class="edge">
+<title>f2&#45;&gt;e3</title>
+<path fill="none" stroke="#0f2130" d="M85.17,-405C88.65,-383.74 94.68,-346.9 99.06,-320.15"/>
+<polygon fill="#0f2130" stroke="#0f2130" points="101.48,-320.55 100.19,-313.24 96.64,-319.75 101.48,-320.55"/>
+</g>
+
+<g id="node14" class="node">
+<title>n2</title>
+<ellipse fill="#fde2d3" stroke="#c1652b" cx="174.38" cy="-148.26" rx="20" ry="20"/>
+<text text-anchor="middle" x="174.38" y="-145.76" font-family="DejaVu Sans" font-size="10.00">XOR</text>
+</g>
+
+<g id="edge13" class="edge">
+<title>e3&#45;&gt;n2</title>
+<path fill="none" stroke="#0f2130" d="M117.39,-260.31C130.25,-235.24 149.79,-197.18 162.32,-172.77"/>
+<polygon fill="#0f2130" stroke="#0f2130" points="164.64,-173.61 165.65,-166.26 160.28,-171.37 164.64,-173.61"/>
+</g>
+
+<g id="node10" class="node">
+<title>f3</title>
+<path fill="#d9eed6" stroke="#3d7a35" d="M280.88,-441.02C280.88,-441.02 215.88,-441.02 215.88,-441.02 209.88,-441.02 203.88,-435.02 203.88,-429.02 203.88,-429.02 203.88,-417.02 203.88,-417.02 203.88,-411.02 209.88,-405.02 215.88,-405.02 215.88,-405.02 280.88,-405.02 280.88,-405.02 286.88,-405.02 292.88,-411.02 292.88,-417.02 292.88,-417.02 292.88,-429.02 292.88,-429.02 292.88,-435.02 286.88,-441.02 280.88,-441.02"/>
+<text text-anchor="middle" x="248.38" y="-426.22" font-family="DejaVu Sans" font-size="11.00">Reparatur</text>
+<text text-anchor="middle" x="248.38" y="-414.22" font-family="DejaVu Sans" font-size="11.00">beauftragen</text>
+</g>
+
+<g id="edge9" class="edge">
+<title>e4&#45;&gt;f3</title>
+<path fill="none" stroke="#0f2130" d="M248.98,-460.88C248.91,-456.77 248.84,-452.51 248.78,-448.42"/>
+<polygon fill="#0f2130" stroke="#0f2130" points="251.22,-448.25 248.66,-441.29 246.32,-448.33 251.22,-448.25"/>
+</g>
+
+<g id="node11" class="node">
+<title>n1</title>
+<polygon fill="#fde2d3" stroke="#c1652b" stroke-width="2.5" points="325.02,-358.9 286.2,-385.15 208.57,-385.15 169.75,-358.9 208.57,-332.64 286.2,-332.64 325.02,-358.9"/>
+<text text-anchor="middle" x="247.38" y="-362.1" font-family="DejaVu Sans" font-size="11.00">Reparatur ist</text>
+<text text-anchor="middle" x="247.38" y="-350.1" font-family="DejaVu Sans" font-size="11.00">beauftragt</text>
+</g>
+
+<g id="edge10" class="edge">
+<title>f3&#45;&gt;n1</title>
+<path fill="none" stroke="#0f2130" d="M248.11,-404.72C248.04,-400.85 247.97,-396.63 247.91,-392.38"/>
+<polygon fill="#0f2130" stroke="#0f2130" points="250.35,-392.2 247.79,-385.24 245.45,-392.28 250.35,-392.2"/>
+</g>
+
+<g id="node12" class="node">
+<title>f4</title>
+<path fill="#d9eed6" stroke="#3d7a35" d="M278.38,-304.64C278.38,-304.64 216.38,-304.64 216.38,-304.64 210.38,-304.64 204.38,-298.64 204.38,-292.64 204.38,-292.64 204.38,-280.64 204.38,-280.64 204.38,-274.64 210.38,-268.64 216.38,-268.64 216.38,-268.64 278.38,-268.64 278.38,-268.64 284.38,-268.64 290.38,-274.64 290.38,-280.64 290.38,-280.64 290.38,-292.64 290.38,-292.64 290.38,-298.64 284.38,-304.64 278.38,-304.64"/>
+<text text-anchor="middle" x="247.38" y="-289.84" font-family="DejaVu Sans" font-size="11.00">Kunden</text>
+<text text-anchor="middle" x="247.38" y="-277.84" font-family="DejaVu Sans" font-size="11.00">informieren</text>
+</g>
+
+<g id="edge11" class="edge">
+<title>n1&#45;&gt;f4</title>
+<path fill="none" stroke="#0f2130" d="M247.38,-332.53C247.38,-325.98 247.38,-318.93 247.38,-312.41"/>
+<polygon fill="#0f2130" stroke="#0f2130" points="249.83,-312.05 247.38,-305.05 244.93,-312.05 249.83,-312.05"/>
+</g>
+
+<g id="node13" class="node">
+<title>e5</title>
+<polygon fill="#f6d6e6" stroke="#a3426f" points="299.12,-214.38 267.75,-240.64 205.01,-240.64 173.64,-214.38 205.01,-188.13 267.75,-188.13 299.12,-214.38"/>
+<text text-anchor="middle" x="236.38" y="-217.58" font-family="DejaVu Sans" font-size="11.00">Kunde ist</text>
+<text text-anchor="middle" x="236.38" y="-205.58" font-family="DejaVu Sans" font-size="11.00">informiert</text>
+</g>
+
+<g id="edge12" class="edge">
+<title>f4&#45;&gt;e5</title>
+<path fill="none" stroke="#0f2130" d="M244.72,-268.63C243.74,-262.36 242.59,-255.02 241.46,-247.84"/>
+<polygon fill="#0f2130" stroke="#0f2130" points="243.86,-247.28 240.35,-240.74 239.02,-248.04 243.86,-247.28"/>
+</g>
+
+<g id="edge14" class="edge">
+<title>e5&#45;&gt;n2</title>
+<path fill="none" stroke="#0f2130" d="M211.88,-188.04C205.66,-181.61 199.08,-174.79 193.19,-168.71"/>
+<polygon fill="#0f2130" stroke="#0f2130" points="194.64,-166.68 188.01,-163.35 191.11,-170.08 194.64,-166.68"/>
+</g>
+
+<g id="node15" class="node">
+<title>f5</title>
+<path fill="#d9eed6" stroke="#3d7a35" d="M206.38,-108.26C206.38,-108.26 142.38,-108.26 142.38,-108.26 136.38,-108.26 130.38,-102.26 130.38,-96.26 130.38,-96.26 130.38,-84.26 130.38,-84.26 130.38,-78.26 136.38,-72.26 142.38,-72.26 142.38,-72.26 206.38,-72.26 206.38,-72.26 212.38,-72.26 218.38,-78.26 218.38,-84.26 218.38,-84.26 218.38,-96.26 218.38,-96.26 218.38,-102.26 212.38,-108.26 206.38,-108.26"/>
+<text text-anchor="middle" x="174.38" y="-93.46" font-family="DejaVu Sans" font-size="11.00">Vorgang</text>
+<text text-anchor="middle" x="174.38" y="-81.46" font-family="DejaVu Sans" font-size="11.00">abschließen</text>
+</g>
+
+<g id="edge15" class="edge">
+<title>n2&#45;&gt;f5</title>
+<path fill="none" stroke="#0f2130" d="M174.38,-127.98C174.38,-124.03 174.38,-119.82 174.38,-115.71"/>
+<polygon fill="#0f2130" stroke="#0f2130" points="176.83,-115.5 174.38,-108.5 171.93,-115.5 176.83,-115.5"/>
+</g>
+
+<g id="node16" class="node">
+<title>n3</title>
+<polygon fill="#fde2d3" stroke="#c1652b" stroke-width="2.5" points="259.22,-26.13 216.8,-52.38 131.97,-52.38 89.55,-26.13 131.97,0.13 216.8,0.13 259.22,-26.13"/>
+<text text-anchor="middle" x="174.38" y="-29.33" font-family="DejaVu Sans" font-size="11.00">Vorgang ist</text>
+<text text-anchor="middle" x="174.38" y="-17.33" font-family="DejaVu Sans" font-size="11.00">abgeschlossen</text>
+</g>
+
+<g id="edge16" class="edge">
+<title>f5&#45;&gt;n3</title>
+<path fill="none" stroke="#0f2130" d="M174.38,-71.95C174.38,-68.09 174.38,-63.87 174.38,-59.61"/>
+<polygon fill="#0f2130" stroke="#0f2130" points="176.83,-59.47 174.38,-52.47 171.93,-59.47 176.83,-59.47"/>
+</g>
+</g>
+</svg>
+<p style="color:#5b6470;font-size:14px;margin:8px 4px 0">Orange = Korrekturen</p></div>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.choice{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.choice button.ok{border-color:var(--ok);color:var(--ok)}.choice button.bad{border-color:var(--bad);color:var(--bad)}
+</style>
+<section id="a5"><div class="wrap">
+  <div class="tag" style="--c:var(--red)">Aufgabe 5 · Experte ⭐⭐⭐</div>
+  <div class="two">
+    <div>
+      <h2>Liefern oder abholen: der neue Schluss</h2>
+      <p><b>a)</b> Vergleiche deinen neuen Schluss mit der Musterlösung. Achte vor allem darauf, dass vor dem XOR eine Funktion steht, die die Entscheidung trifft – ein Ereignis entscheidet nie.</p>
+      <div class="btns"><button class="solid" id="b5a">Musterlösung a) zeigen</button></div>
+      <h3>b) Welcher Konnektor passt für „E-Mail und/oder SMS“?</h3>
+      <div class="choice" id="c5"></div>
+      <div class="fb" id="f5" aria-live="polite"></div>
+      <div class="qa" data-qa="5"></div>
+    </div>
+    <div class="paper" id="p5" hidden><svg id="svg-variante" class="epk" role="img"  viewBox="0.00 0.00 411.43 625.02" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 621.02)">
+<title>G</title>
+<polygon fill="white" stroke="transparent" points="-4,4 -4,-621.02 407.43,-621.02 407.43,4 -4,4"/>
+
+<g id="node1" class="node">
+<title>e7</title>
+<polygon fill="#f6d6e6" stroke="#a3426f" points="225.53,-590.9 169.1,-617.15 56.25,-617.15 -0.18,-590.9 56.25,-564.64 169.1,-564.64 225.53,-590.9"/>
+<text text-anchor="middle" x="112.68" y="-594.1" font-family="DejaVu Sans" font-size="11.00">Rad ist verpackt,</text>
+<text text-anchor="middle" x="112.68" y="-582.1" font-family="DejaVu Sans" font-size="11.00">Lieferschein liegt vor</text>
+</g>
+
+<g id="node3" class="node">
+<title>a2</title>
+<ellipse fill="#ffffff" stroke="#0f2130" cx="219.68" cy="-524.77" rx="20" ry="20"/>
+<text text-anchor="middle" x="219.68" y="-522.27" font-family="DejaVu Sans" font-size="10.00">UND</text>
+</g>
+
+<g id="edge1" class="edge">
+<title>e7&#45;&gt;a2</title>
+<path fill="none" stroke="#0f2130" d="M154.66,-564.73C169.02,-556.13 184.54,-546.83 196.81,-539.47"/>
+<polygon fill="#0f2130" stroke="#0f2130" points="198.17,-541.51 202.91,-535.81 195.65,-537.31 198.17,-541.51"/>
+</g>
+
+<g id="node2" class="node">
+<title>e8</title>
+<polygon fill="#f6d6e6" stroke="#a3426f" points="403.18,-590.9 364.93,-617.15 288.43,-617.15 250.17,-590.9 288.43,-564.64 364.93,-564.64 403.18,-590.9"/>
+<text text-anchor="middle" x="326.68" y="-594.1" font-family="DejaVu Sans" font-size="11.00">Rechnung ist</text>
+<text text-anchor="middle" x="326.68" y="-582.1" font-family="DejaVu Sans" font-size="11.00">erstellt</text>
+</g>
+
+<g id="edge2" class="edge">
+<title>e8&#45;&gt;a2</title>
+<path fill="none" stroke="#0f2130" d="M286.53,-565.83C271.78,-557 255.59,-547.29 242.84,-539.65"/>
+<polygon fill="#0f2130" stroke="#0f2130" points="243.77,-537.35 236.51,-535.85 241.25,-541.55 243.77,-537.35"/>
+</g>
+
+<g id="node4" class="node">
+<title>f6</title>
+<path fill="#d9eed6" stroke="#3d7a35" d="M281.18,-484.77C281.18,-484.77 158.18,-484.77 158.18,-484.77 152.18,-484.77 146.18,-478.77 146.18,-472.77 146.18,-472.77 146.18,-460.77 146.18,-460.77 146.18,-454.77 152.18,-448.77 158.18,-448.77 158.18,-448.77 281.18,-448.77 281.18,-448.77 287.18,-448.77 293.18,-454.77 293.18,-460.77 293.18,-460.77 293.18,-472.77 293.18,-472.77 293.18,-478.77 287.18,-484.77 281.18,-484.77"/>
+<text text-anchor="middle" x="219.68" y="-469.97" font-family="DejaVu Sans" font-size="11.00">Gewünschte Übergabe</text>
+<text text-anchor="middle" x="219.68" y="-457.97" font-family="DejaVu Sans" font-size="11.00">prüfen</text>
+</g>
+
+<g id="edge3" class="edge">
+<title>a2&#45;&gt;f6</title>
+<path fill="none" stroke="#0f2130" d="M219.68,-504.5C219.68,-500.54 219.68,-496.33 219.68,-492.22"/>
+<polygon fill="#0f2130" stroke="#0f2130" points="222.13,-492.01 219.68,-485.01 217.23,-492.01 222.13,-492.01"/>
+</g>
+
+<g id="node5" class="node">
+<title>x1</title>
+<ellipse fill="#ffffff" stroke="#0f2130" cx="219.68" cy="-408.77" rx="20" ry="20"/>
+<text text-anchor="middle" x="219.68" y="-406.27" font-family="DejaVu Sans" font-size="10.00">XOR</text>
+</g>
+
+<g id="edge4" class="edge">
+<title>f6&#45;&gt;x1</title>
+<path fill="none" stroke="#0f2130" d="M219.68,-448.66C219.68,-444.7 219.68,-440.4 219.68,-436.15"/>
+<polygon fill="#0f2130" stroke="#0f2130" points="222.13,-436.12 219.68,-429.12 217.23,-436.12 222.13,-436.12"/>
+</g>
+
+<g id="node6" class="node">
+<title>e10</title>
+<polygon fill="#f6d6e6" stroke="#a3426f" points="206.78,-342.64 169.73,-368.9 95.63,-368.9 58.57,-342.64 95.63,-316.38 169.73,-316.38 206.78,-342.64"/>
+<text text-anchor="middle" x="132.68" y="-345.84" font-family="DejaVu Sans" font-size="11.00">Lieferung ist</text>
+<text text-anchor="middle" x="132.68" y="-333.84" font-family="DejaVu Sans" font-size="11.00">gewünscht</text>
+</g>
+
+<g id="edge5" class="edge">
+<title>x1&#45;&gt;e10</title>
+<path fill="none" stroke="#0f2130" d="M203.72,-396.01C194.95,-389.54 183.64,-381.2 172.63,-373.09"/>
+<polygon fill="#0f2130" stroke="#0f2130" points="174.01,-371.06 166.92,-368.88 171.1,-375 174.01,-371.06"/>
+</g>
+
+<g id="node7" class="node">
+<title>e11</title>
+<polygon fill="#f6d6e6" stroke="#a3426f" points="381.78,-342.64 344.73,-368.9 270.63,-368.9 233.57,-342.64 270.63,-316.38 344.73,-316.38 381.78,-342.64"/>
+<text text-anchor="middle" x="307.68" y="-345.84" font-family="DejaVu Sans" font-size="11.00">Abholung ist</text>
+<text text-anchor="middle" x="307.68" y="-333.84" font-family="DejaVu Sans" font-size="11.00">gewünscht</text>
+</g>
+
+<g id="edge6" class="edge">
+<title>x1&#45;&gt;e11</title>
+<path fill="none" stroke="#0f2130" d="M235.41,-396.3C244.33,-389.8 255.95,-381.33 267.25,-373.1"/>
+<polygon fill="#0f2130" stroke="#0f2130" points="268.9,-374.93 273.11,-368.83 266.01,-370.97 268.9,-374.93"/>
+</g>
+
+<g id="node8" class="node">
+<title>f7</title>
+<path fill="#d9eed6" stroke="#3d7a35" d="M189.68,-296.51C189.68,-296.51 71.68,-296.51 71.68,-296.51 65.68,-296.51 59.68,-290.51 59.68,-284.51 59.68,-284.51 59.68,-272.51 59.68,-272.51 59.68,-266.51 65.68,-260.51 71.68,-260.51 71.68,-260.51 189.68,-260.51 189.68,-260.51 195.68,-260.51 201.68,-266.51 201.68,-272.51 201.68,-272.51 201.68,-284.51 201.68,-284.51 201.68,-290.51 195.68,-296.51 189.68,-296.51"/>
+<text text-anchor="middle" x="130.68" y="-281.71" font-family="DejaVu Sans" font-size="11.00">Sendung an Spedition</text>
+<text text-anchor="middle" x="130.68" y="-269.71" font-family="DejaVu Sans" font-size="11.00">übergeben</text>
+</g>
+
+<g id="edge7" class="edge">
+<title>e10&#45;&gt;f7</title>
+<path fill="none" stroke="#0f2130" d="M131.86,-316.37C131.73,-312.25 131.59,-308 131.46,-303.9"/>
+<polygon fill="#0f2130" stroke="#0f2130" points="133.91,-303.69 131.23,-296.78 129.01,-303.85 133.91,-303.69"/>
+</g>
+
+<g id="node9" class="node">
+<title>f8</title>
+<path fill="#d9eed6" stroke="#3d7a35" d="M367.18,-296.51C367.18,-296.51 248.18,-296.51 248.18,-296.51 242.18,-296.51 236.18,-290.51 236.18,-284.51 236.18,-284.51 236.18,-272.51 236.18,-272.51 236.18,-266.51 242.18,-260.51 248.18,-260.51 248.18,-260.51 367.18,-260.51 367.18,-260.51 373.18,-260.51 379.18,-266.51 379.18,-272.51 379.18,-272.51 379.18,-284.51 379.18,-284.51 379.18,-290.51 373.18,-296.51 367.18,-296.51"/>
+<text text-anchor="middle" x="307.68" y="-281.71" font-family="DejaVu Sans" font-size="11.00">Rad am Abholschalter</text>
+<text text-anchor="middle" x="307.68" y="-269.71" font-family="DejaVu Sans" font-size="11.00">bereitstellen</text>
+</g>
+
+<g id="edge8" class="edge">
+<title>e11&#45;&gt;f8</title>
+<path fill="none" stroke="#0f2130" d="M307.68,-316.37C307.68,-312.25 307.68,-308 307.68,-303.9"/>
+<polygon fill="#0f2130" stroke="#0f2130" points="310.13,-303.78 307.68,-296.78 305.23,-303.78 310.13,-303.78"/>
+</g>
+
+<g id="node10" class="node">
+<title>e12</title>
+<polygon fill="#f6d6e6" stroke="#a3426f" points="193.55,-214.38 161.61,-240.64 97.74,-240.64 65.8,-214.38 97.74,-188.13 161.61,-188.13 193.55,-214.38"/>
+<text text-anchor="middle" x="129.68" y="-217.58" font-family="DejaVu Sans" font-size="11.00">Rad ist</text>
+<text text-anchor="middle" x="129.68" y="-205.58" font-family="DejaVu Sans" font-size="11.00">versendet</text>
+</g>
+
+<g id="edge9" class="edge">
+<title>f7&#45;&gt;e12</title>
+<path fill="none" stroke="#0f2130" d="M130.4,-260.21C130.34,-256.34 130.27,-252.12 130.2,-247.87"/>
+<polygon fill="#0f2130" stroke="#0f2130" points="132.65,-247.69 130.08,-240.73 127.75,-247.76 132.65,-247.69"/>
+</g>
+
+<g id="node11" class="node">
+<title>e13</title>
+<polygon fill="#f6d6e6" stroke="#a3426f" points="398.31,-214.38 353.49,-240.64 263.86,-240.64 219.05,-214.38 263.86,-188.13 353.49,-188.13 398.31,-214.38"/>
+<text text-anchor="middle" x="308.68" y="-217.58" font-family="DejaVu Sans" font-size="11.00">Rad liegt zur</text>
+<text text-anchor="middle" x="308.68" y="-205.58" font-family="DejaVu Sans" font-size="11.00">Abholung bereit</text>
+</g>
+
+<g id="edge10" class="edge">
+<title>f8&#45;&gt;e13</title>
+<path fill="none" stroke="#0f2130" d="M307.96,-260.21C308.02,-256.34 308.09,-252.12 308.15,-247.87"/>
+<polygon fill="#0f2130" stroke="#0f2130" points="310.61,-247.76 308.27,-240.73 305.71,-247.69 310.61,-247.76"/>
+</g>
+
+<g id="node12" class="node">
+<title>x2</title>
+<ellipse fill="#ffffff" stroke="#0f2130" cx="218.68" cy="-148.26" rx="20" ry="20"/>
+<text text-anchor="middle" x="218.68" y="-145.76" font-family="DejaVu Sans" font-size="10.00">XOR</text>
+</g>
+
+<g id="edge11" class="edge">
+<title>e12&#45;&gt;x2</title>
+<path fill="none" stroke="#0f2130" d="M163.07,-189.32C174.45,-181.12 186.87,-172.18 197.07,-164.82"/>
+<polygon fill="#0f2130" stroke="#0f2130" points="198.55,-166.77 202.8,-160.69 195.69,-162.8 198.55,-166.77"/>
+</g>
+
+<g id="edge12" class="edge">
+<title>e13&#45;&gt;x2</title>
+<path fill="none" stroke="#0f2130" d="M273.36,-188.22C262.27,-180.32 250.35,-171.83 240.49,-164.8"/>
+<polygon fill="#0f2130" stroke="#0f2130" points="241.75,-162.69 234.63,-160.62 238.91,-166.68 241.75,-162.69"/>
+</g>
+
+<g id="node13" class="node">
+<title>f9</title>
+<path fill="#d9eed6" stroke="#3d7a35" d="M250.68,-108.26C250.68,-108.26 186.68,-108.26 186.68,-108.26 180.68,-108.26 174.68,-102.26 174.68,-96.26 174.68,-96.26 174.68,-84.26 174.68,-84.26 174.68,-78.26 180.68,-72.26 186.68,-72.26 186.68,-72.26 250.68,-72.26 250.68,-72.26 256.68,-72.26 262.68,-78.26 262.68,-84.26 262.68,-84.26 262.68,-96.26 262.68,-96.26 262.68,-102.26 256.68,-108.26 250.68,-108.26"/>
+<text text-anchor="middle" x="218.68" y="-93.46" font-family="DejaVu Sans" font-size="11.00">Bestellung</text>
+<text text-anchor="middle" x="218.68" y="-81.46" font-family="DejaVu Sans" font-size="11.00">abschließen</text>
+</g>
+
+<g id="edge13" class="edge">
+<title>x2&#45;&gt;f9</title>
+<path fill="none" stroke="#0f2130" d="M218.68,-127.98C218.68,-124.03 218.68,-119.82 218.68,-115.71"/>
+<polygon fill="#0f2130" stroke="#0f2130" points="221.13,-115.5 218.68,-108.5 216.23,-115.5 221.13,-115.5"/>
+</g>
+
+<g id="node14" class="node">
+<title>e14</title>
+<polygon fill="#f6d6e6" stroke="#a3426f" points="303.51,-26.13 261.09,-52.38 176.26,-52.38 133.85,-26.13 176.26,0.13 261.09,0.13 303.51,-26.13"/>
+<text text-anchor="middle" x="218.68" y="-29.33" font-family="DejaVu Sans" font-size="11.00">Bestellung ist</text>
+<text text-anchor="middle" x="218.68" y="-17.33" font-family="DejaVu Sans" font-size="11.00">abgeschlossen</text>
+</g>
+
+<g id="edge14" class="edge">
+<title>f9&#45;&gt;e14</title>
+<path fill="none" stroke="#0f2130" d="M218.68,-71.95C218.68,-68.09 218.68,-63.87 218.68,-59.61"/>
+<polygon fill="#0f2130" stroke="#0f2130" points="221.13,-59.47 218.68,-52.47 216.23,-59.47 221.13,-59.47"/>
+</g>
+</g>
+</svg>
+</div>
+  </div>
+</div></section>
+
+<style>footer{padding:28px 0 40px;color:var(--mute);font-size:14px}</style>
+<footer><div class="wrap">Wirtschaftsinformatik 10 · Lösungsseite zum Arbeitsblatt „EPK zeichnen mit draw.io“ (VeloTec GmbH). Eingaben werden nur in diesem Browser gespeichert. Andere korrekt aufgebaute EPKs mit gleichem Inhalt sind ebenfalls richtig.</div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const store={get(k){try{return JSON.parse(localStorage.getItem('epk-velotec-'+k))}catch(e){return null}},set(k,v){try{localStorage.setItem('epk-velotec-'+k,JSON.stringify(v))}catch(e){}}};
+const done=new Set(store.get('done')||[]);
+function mark(n){done.add(n);store.set('done',[...done]);$('#prog').style.width=done.size*20+'%';$('#progtxt').textContent=done.size+' von 5 Aufgaben geprüft'}
+mark.init=()=>{$('#prog').style.width=done.size*20+'%';$('#progtxt').textContent=done.size+' von 5 Aufgaben geprüft'};mark.init();
+
+/* Aufgabe 1 */
+const A1=[["Lagerbestand prüfen","Vertrieb","Rad ist vorrätig / Rad ist nicht vorrätig"],["Rad kommissionieren","Lager","Rad ist kommissioniert"],["Fertigungsauftrag erteilen","Vertrieb","Fertigungsauftrag liegt vor"],["Rad fertigen (Subprozess)","Produktion","Rad ist gefertigt"],["Rad verpacken und Lieferschein erstellen","Versand","Rad ist verpackt, Lieferschein liegt vor"],["Rechnung erstellen","Buchhaltung","Rechnung ist erstellt"],["Sendung an Spedition übergeben","Versand","Rad ist versendet"]];
+const ABT=["Vertrieb","Lager","Produktion","Versand","Buchhaltung"];
+$('#t1 tbody').innerHTML=A1.map((r,i)=>`<tr id="r1-${i}"><td>${r[0]}</td><td><select id="s1-${i}" aria-label="Abteilung für ${r[0]}"><option value="">wählen …</option>${ABT.map(a=>`<option>${a}</option>`).join('')}</select></td><td class="hid" id="e1-${i}">· · ·</td></tr>`).join('');
+$('#b1check').onclick=()=>{let ok=0;A1.forEach((r,i)=>{const v=$('#s1-'+i).value,tr=$('#r1-'+i);tr.className=v===r[1]?'row-ok':'row-bad';if(v===r[1])ok++});
+  const f=$('#f1');f.className='fb '+(ok===7?'ok':'bad');f.textContent=ok===7?'Alle 7 richtig! Der Prozess wechselt sechsmal die Abteilung – genau dort liegen die Schnittstellen.':`${ok} von 7 richtig. Rot markierte Zeilen noch einmal mit M1 vergleichen.`;if(ok===7)mark(1)};
+$('#b1show').onclick=()=>{A1.forEach((r,i)=>{const c=$('#e1-'+i);c.textContent=r[2];c.className=''});mark(1)};
+
+/* Aufgabe 2 – Schritt für Schritt */
+const S2=[["e1","Startereignis","Kundenbestellung ist eingegangen – jede EPK beginnt mit einem Ereignis."],["f1","Funktion","Lagerbestand prüfen – hier fällt die Entscheidung."],["x1","XOR-Verzweigung","Genau ein Weg: Das Rad ist vorrätig oder nicht."],["e2,f2,e3","Linker Weg","Rad ist vorrätig → Rad kommissionieren → Rad ist kommissioniert"],["e4,f3,e5","Rechter Weg","Rad ist nicht vorrätig → Fertigungsauftrag erteilen → Fertigungsauftrag liegt vor"],["s1,e6","Subprozess","Rad fertigen wird nur als Subprozess gezeigt → Rad ist gefertigt"],["x2","XOR-Zusammenführung","Gleicher Konnektor wie bei der Verzweigung."],["a1","UND-Verzweigung","„Gleichzeitig“: Beide Wege laufen parallel."],["f4,e7,f5,e8","Parallele Arbeit","Versand verpackt und erstellt den Lieferschein, Buchhaltung erstellt die Rechnung."],["a2","UND-Zusammenführung","Erst wenn beides fertig ist, geht es weiter."],["f6,e9","Abschluss","Sendung an Spedition übergeben → Rad ist versendet (Endereignis)."]];
+const svg2=$('#svg-loesung_org');
+const nodes=t=>$$('g.node,g.edge',t);
+const idOf=g=>g.querySelector('title').textContent.trim();
+let step=0;
+$('#steps').innerHTML=S2.map((s,i)=>`<li id="st${i}" hidden><b>${s[1]}</b><small>${s[2]}</small></li>`).join('');
+function draw2(){const show=new Set();S2.slice(0,step).forEach(s=>s[0].split(',').forEach(x=>show.add(x)));const org=$('#b2org').checked;const cur=step?S2[step-1][0].split(','):[];
+  nodes(svg2).forEach(g=>{const id=idOf(g);let vis;
+    if(g.classList.contains('edge')){const [a,b]=id.split('->');vis=b.startsWith('o_')?(org&&show.has(a)):(show.has(a)&&show.has(b))}
+    else vis=id.startsWith('o_')?(org&&show.has(id.slice(2))):show.has(id);
+    g.classList.toggle('off',!vis);g.classList.toggle('cur',cur.includes(id))});
+  S2.forEach((s,i)=>{const li=$('#st'+i);li.hidden=i>=step;li.classList.toggle('on',i===step-1)});
+  $('#b2next').disabled=step>=S2.length;if(step>=S2.length)mark(2)}
+$('#b2next').onclick=()=>{step=Math.min(step+1,S2.length);draw2()};$('#b2all').onclick=()=>{step=S2.length;draw2()};$('#b2reset').onclick=()=>{step=0;draw2()};$('#b2org').onchange=draw2;draw2();
+
+/* Variante ⭐ */
+const KEY=["I","D","G","P","J","M","L","C","F","N","O","E","A","K","H","B"],KK=["XOR","XOR","UND","UND"];
+const L="ABCDEFGHIJKLMNOP".split("");
+const BST=["Rechnung erstellen","Rad ist versendet","Fertigungsauftrag liegt vor","Lagerbestand prüfen","Rad ist verpackt, Lieferschein liegt vor","Rad fertigen (Subprozess)","Rad ist vorrätig","Sendung an Spedition übergeben","Kundenbestellung ist eingegangen","Rad ist kommissioniert","Rechnung ist erstellt","Fertigungsauftrag erteilen","Rad ist nicht vorrätig","Rad ist gefertigt","Rad verpacken und Lieferschein erstellen","Rad kommissionieren"];
+$('#bst').innerHTML=BST.map((b,i)=>`<li><b>${L[i]}</b>${b}</li>`).join('');
+$('#g16').innerHTML=KEY.map((_,i)=>`<label>Nr. ${i+1}<select id="z${i}" aria-label="Baustein für Nummer ${i+1}"><option value=""></option>${L.map(l=>`<option>${l}</option>`).join('')}</select></label>`).join('');
+$('#gk').innerHTML=KK.map((_,i)=>`<label>K${i+1}<select id="k${i}" aria-label="Konnektor ${i+1}"><option value=""></option><option>XOR</option><option>UND</option><option>ODER</option></select></label>`).join('');
+$('#b2check').onclick=()=>{let ok=0;KEY.forEach((k,i)=>{const s=$('#z'+i),r=s.value===k;s.style.borderColor=r?'var(--ok)':'var(--bad)';ok+=r});KK.forEach((k,i)=>{const s=$('#k'+i),r=s.value===k;s.style.borderColor=r?'var(--ok)':'var(--bad)';ok+=r});
+  const f=$('#f2');f.className='fb '+(ok===20?'ok':'bad');f.textContent=ok===20?'Perfekt – alle 20 Felder richtig. Übertrage die Lösung jetzt in draw.io und vergleiche mit „Nächster Schritt“ oben.':`${ok} von 20 richtig. Tipp: Sechsecke bekommen nur Ereignisse (… ist …), Kästen nur Tätigkeiten. Bei K1 und K2 geht genau ein Weg, bei K3 und K4 laufen beide Wege gleichzeitig.`};
+
+/* Checkliste */
+const CL=["Meine EPK beginnt und endet mit einem Ereignis.","Ereignis und Funktion wechseln sich ab (Konnektoren zählen nicht mit).","Ereignisse sind passiv formuliert, Funktionen aktiv mit Verb.","Auf ein Ereignis folgt nie ein XOR oder ODER zum Verzweigen.","Jede Verzweigung wird mit demselben Konnektor zusammengeführt.","7 Funktionen (davon 1 Subprozess), 9 Ereignisse, 4 Konnektoren."];
+const chk=store.get('chk')||[];
+$('#chk').innerHTML=CL.map((c,i)=>`<label class="toggle" style="font-weight:400"><input type="checkbox" id="cl${i}" ${chk[i]?'checked':''}> ${c}</label>`).join('');
+const upd=()=>{const v=CL.map((_,i)=>$('#cl'+i).checked);store.set('chk',v);const n=v.filter(Boolean).length;$('#fchk').className='fb '+(n===6?'ok':'');$('#fchk').textContent=n===6?'Alle Regeln erfüllt – tausche jetzt mit deinem Nachbarn.':`${n} von 6 abgehakt`};
+CL.forEach((_,i)=>$('#cl'+i).onchange=upd);upd();
+
+/* Antworten mit Musterlösung */
+const QA={3:[["a","Erkläre, warum nach „Lagerbestand prüfen“ ein XOR-Konnektor steht und kein UND.","Das Rad ist entweder vorrätig oder nicht vorrätig – beides gleichzeitig ist unmöglich. Es wird also genau ein Weg durchlaufen (exklusives Oder). Ein UND würde bedeuten, dass das Rad kommissioniert und zusätzlich neu gefertigt wird."],["b","Erläutere, was schiefgehen könnte, wenn vor „Sendung an Spedition übergeben“ ein XOR statt eines UND zusammenführt.","Ein XOR löst die Übergabe schon aus, sobald einer der beiden parallelen Wege fertig ist. Das Rad könnte dann ohne Rechnung verschickt werden – oder die Übergabe startet, obwohl das Rad noch nicht verpackt ist. Das UND wartet, bis beide Arbeiten abgeschlossen sind."]],
+5:[["c","Beurteile, ob es sinnvoll ist, die Rechnung gleichzeitig mit dem Verpacken zu erstellen statt erst nach dem Versand.","Pro: Der Prozess wird schneller, weil Buchhaltung und Versand parallel arbeiten; die Rechnung kann dem Paket beiliegen, das Geld fließt früher. Contra: Wird die Lieferung storniert oder geht sie verloren, muss die Rechnung korrigiert werden (Gutschrift). Fazit (Beispiel): Bei zuverlässigem Versand überwiegt der Zeitvorteil. Wichtig ist ein begründetes Urteil."]]};
+$$('[data-qa]').forEach(box=>{const n=box.dataset.qa;box.innerHTML=QA[n].map(([b,q,s])=>`<article><b>${b}) ${q}</b><textarea id="t${n}${b}" aria-label="Deine Antwort zu ${n}${b}" placeholder="Deine Antwort …"></textarea><div class="btns"><button id="q${n}${b}">Musterlösung zeigen</button></div><div class="sol" id="s${n}${b}">${s}</div></article>`).join('');
+  QA[n].forEach(([b])=>{const t=$(`#t${n}${b}`);t.value=store.get('t'+n+b)||'';t.oninput=()=>store.set('t'+n+b,t.value);
+    $(`#q${n}${b}`).onclick=()=>{if(t.value.trim().length<15){t.placeholder='Schreib zuerst mindestens einen Satz – dann erscheint die Lösung.';t.focus();return}$(`#s${n}${b}`).classList.add('on');if(n==='3'&&QA[3].every(([x])=>$('#s3'+x).classList.contains('on')))mark(3)}})});
+
+/* Aufgabe 4 */
+const ERR=[{ids:["f0"],t:"Die EPK beginnt mit einer Funktion",k:"Startereignis „Rücksendung ist eingetroffen“ ergänzen."},{ids:["f3","f4","f3->f4"],t:"Zwei Funktionen folgen direkt aufeinander",k:"Ereignis „Reparatur ist beauftragt“ dazwischen setzen."},{ids:["e3->f5","e5->f5"],t:"Zusammenführung ohne Konnektor",k:"XOR-Konnektor vor „Vorgang abschließen“ einfügen."},{ids:["f5"],t:"Die EPK endet mit einer Funktion",k:"Endereignis „Vorgang ist abgeschlossen“ ergänzen."}];
+const svg4=$('#svg-fehler');let found=new Set();
+$('#hits').innerHTML=ERR.map((e,i)=>`<div class="hit" id="h${i}"><b>Fehler ${i+1}: ?</b><span class="hid">noch nicht gefunden</span></div>`).join('');
+nodes(svg4).forEach(g=>{if(g.classList.contains('edge')){const p=g.querySelector('path');if(p){const c=p.cloneNode();c.setAttribute('stroke','transparent');c.setAttribute('stroke-width','16');c.removeAttribute('stroke-dasharray');g.prepend(c)}}
+  g.addEventListener('click',()=>{const id=idOf(g);const i=ERR.findIndex(e=>e.ids.includes(id));
+    if(i<0){g.classList.add('miss');setTimeout(()=>g.classList.remove('miss'),700);$('#f4').className='fb bad';$('#f4').textContent='Hier ist alles regelkonform – such weiter.';return}
+    found.add(i);ERR[i].ids.forEach(x=>nodes(svg4).filter(n=>idOf(n)===x).forEach(n=>n.classList.add('found')));
+    $('#h'+i).classList.add('on');$('#h'+i).innerHTML=`<b>Fehler ${i+1}: ${ERR[i].t}</b>Korrektur: ${ERR[i].k}`;
+    $('#f4').className='fb ok';$('#f4').textContent=`${found.size} von 4 Fehlern gefunden`+(found.size===4?' – stark!':'');if(found.size===4)mark(4)})});
+$('#b4show').onclick=()=>{const b=$('#p4b');b.hidden=!b.hidden;$('#b4show').textContent=b.hidden?'Korrigierte EPK zeigen':'Korrigierte EPK ausblenden'};
+$('#b4reset').onclick=()=>{found=new Set();$$('.found',svg4).forEach(n=>n.classList.remove('found'));ERR.forEach((e,i)=>{$('#h'+i).className='hit';$('#h'+i).innerHTML=`<b>Fehler ${i+1}: ?</b><span class="hid">noch nicht gefunden</span>`});$('#f4').className='fb';$('#f4').textContent='0 von 4 Fehlern gefunden'};
+
+/* Aufgabe 5 */
+$('#b5a').onclick=()=>{const p=$('#p5');p.hidden=!p.hidden;$('#b5a').textContent=p.hidden?'Musterlösung a) zeigen':'Musterlösung a) ausblenden';mark(5)};
+const C5={XOR:"Nein – XOR erlaubt genau einen Weg. Wer beides möchte, bekäme dann nur eine Nachricht.",UND:"Nein – UND erzwingt beide Wege. Kunden ohne Handynummer bekämen dann gar keine SMS, der Prozess würde hängen.",ODER:"Richtig! ODER (inklusives Oder): Mindestens ein Weg wird durchlaufen, es dürfen auch beide sein – E-Mail, SMS oder beides."};
+$('#c5').innerHTML=Object.keys(C5).map(k=>`<button data-k="${k}">${k}</button>`).join('');
+$$('#c5 button').forEach(b=>b.onclick=()=>{const k=b.dataset.k;$$('#c5 button').forEach(x=>x.className='');b.className=k==='ODER'?'ok':'bad';$('#f5').className='fb '+(k==='ODER'?'ok':'bad');$('#f5').textContent=C5[k]});
+}
+</script>
+</body>
+</html>
